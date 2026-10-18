@@ -1,0 +1,105 @@
+<div
+  class="login-page"
+  [class.dark-mode]="darkMode()"
+  [attr.lang]="language() === 'en' ? 'en-US' : 'es'"
+>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="/" [attr.aria-label]="text().homeLabel">
+        <img
+          [src]="darkMode()
+            ? 'assets/firma-horizontal-una-linea-negro.png'
+            : 'assets/firma-horizontal-una-linea-negro.jpg'"
+          [attr.alt]="text().universityName"
+        />
+      </a>
+      <div class="header-actions">
+        <button
+          class="utility-button language-button"
+          type="button"
+          (click)="toggleLanguage()"
+          [attr.aria-label]="text().languageButton"
+        >
+          {{ text().languageButton }}
+        </button>
+        <button
+          class="utility-button theme-button"
+          type="button"
+          (click)="toggleDarkMode()"
+          [attr.aria-label]="darkMode() ? text().lightModeButton : text().darkModeButton"
+          [attr.aria-pressed]="darkMode()"
+        >
+          <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
+          {{ darkMode() ? text().lightModeButton : text().darkModeButton }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="card-heading">
+        <span class="heading-accent" aria-hidden="true"></span>
+        <p class="eyebrow">{{ text().universityName }}</p>
+        <h1 id="login-title">{{ text().title }}</h1>
+        <p class="intro">{{ text().intro }}</p>
+      </div>
+
+      <form (ngSubmit)="iniciarSesion()">
+        <div class="form-field">
+          <label for="username">{{ text().username }}</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            [placeholder]="text().usernamePlaceholder"
+            [(ngModel)]="username"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="password">{{ text().password }}</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            [placeholder]="text().passwordPlaceholder"
+            [(ngModel)]="password"
+            required
+          />
+        </div>
+
+        <button class="submit-button" type="submit">{{ text().submit }}</button>
+
+        @if (isAuthorized() === true) {
+          <p class="success-message" role="status">{{ text().welcome }}</p>
+        }
+
+        @if (isAuthorized() === false) {
+          <p class="error-message" role="alert">{{ text().error }}</p>
+        }
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="rights">{{ text().rights }}</p>
+      <p class="updated">{{ text().updated }}</p>
+      <address>
+        <span>{{ text().contact }}</span>
+        <span>
+          {{ text().email }}
+          <a href="mailto:ci5000@ucr.ac.cr">ci5000@ucr.ac.cr</a>
+        </span>
+        <span>
+          {{ text().phone }}
+          <a href="tel:+50625115000">2511-5000</a>
+        </span>
+      </address>
+    </div>
+  </footer>
+</div>
