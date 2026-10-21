@@ -1,0 +1,157 @@
+.categories {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.categories-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.categories-header p {
+  margin: 0 0 1.25rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.alert {
+  background: #fdecea;
+  border: 1px solid #f5c2c0;
+  color: #8a1c13;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.create-form {
+  margin-bottom: 1.5rem;
+}
+
+.create-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.create-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.create-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+input[type='text'] {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+input[type='text']:focus {
+  outline: 2px solid #0b5fff;
+  border-color: #0b5fff;
+}
+
+.edit-input {
+  width: 100%;
+}
+
+.categories-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.categories-table th,
+.categories-table td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #e3e3e3;
+  vertical-align: middle;
+}
+
+.categories-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #666;
+}
+
+.num {
+  text-align: right;
+  width: 6rem;
+}
+
+.actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions-col .btn {
+  margin-left: 0.4rem;
+}
+
+.btn {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #c4c4c4;
+  background: #f4f4f4;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn:hover {
+  background: #ebebeb;
+}
+
+.btn-primary {
+  background: #0b5fff;
+  border-color: #0b5fff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0a52db;
+}
+
+.btn-danger {
+  background: #fff;
+  border-color: #d9534f;
+  color: #c9302c;
+}
+
+.btn-danger:hover {
+  background: #fdecea;
+}
+
+.muted {
+  color: #777;
+}
+
+.empty {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .num {
+    width: 4rem;
+  }
+
+  .actions-col {
+    white-space: normal;
+  }
+
+  .actions-col .btn {
+    margin: 0.2rem 0 0 0.4rem;
+  }
+}

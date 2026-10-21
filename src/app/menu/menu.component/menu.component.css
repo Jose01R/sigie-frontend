@@ -1,0 +1,177 @@
+.admin {
+  min-height: 100vh;
+  background: #f5f6f8;
+  box-sizing: border-box;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  background: #11315c;
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user {
+  font-size: 0.9rem;
+}
+
+.btn {
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-logout {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.btn-logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.admin-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.welcome h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.welcome p {
+  margin: 0;
+  color: #444;
+}
+
+.placeholder {
+  color: #999;
+}
+
+.summary,
+.modules {
+  margin-top: 1.75rem;
+}
+
+.summary h2,
+.modules h2 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  color: #333;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.5rem;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+}
+
+.card-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #11315c;
+}
+
+.card-label {
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.module {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.module:hover {
+  border-color: #11315c;
+  box-shadow: 0 1px 4px rgba(17, 49, 92, 0.15);
+}
+
+.module-name {
+  font-weight: 600;
+  color: #11315c;
+}
+
+.module-desc {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.module-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.module-disabled .module-name {
+  color: #555;
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

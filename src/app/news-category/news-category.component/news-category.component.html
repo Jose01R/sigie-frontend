@@ -1,0 +1,71 @@
+<section class="categories">
+  <header class="categories-header">
+    <h1>Categorías de noticias</h1>
+    <p>Registre, renombre o elimine las categorías. Una categoría con noticias asociadas no puede eliminarse.</p>
+  </header>
+
+  @if (error()) {
+    <div class="alert" role="alert">{{ error() }}</div>
+  }
+
+  <form class="create-form" (ngSubmit)="create()">
+    <label for="new-name">Nueva categoría</label>
+    <div class="create-row">
+      <input
+        id="new-name"
+        name="newName"
+        type="text"
+        maxlength="30"
+        placeholder="Nombre de la categoría"
+        [(ngModel)]="newName"
+      />
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Cargando…</p>
+  } @else {
+    <table class="categories-table">
+      <thead>
+        <tr>
+          <th scope="col">Categoría</th>
+          <th scope="col" class="num">Noticias</th>
+          <th scope="col" class="actions-col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories(); track category.newsCategoryId) {
+          <tr>
+            @if (editingId() === category.newsCategoryId) {
+              <td colspan="2">
+                <input
+                  class="edit-input"
+                  name="editName"
+                  type="text"
+                  maxlength="30"
+                  [(ngModel)]="editName"
+                />
+              </td>
+              <td class="actions-col">
+                <button type="button" class="btn btn-primary" (click)="saveEdit(category.newsCategoryId)">Guardar</button>
+                <button type="button" class="btn" (click)="cancelEdit()">Cancelar</button>
+              </td>
+            } @else {
+              <td>{{ category.name }}</td>
+              <td class="num">{{ category.newsCount }}</td>
+              <td class="actions-col">
+                <button type="button" class="btn" (click)="startEdit(category)">Renombrar</button>
+                <button type="button" class="btn btn-danger" (click)="remove(category)">Eliminar</button>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" class="muted empty">No hay categorías registradas.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

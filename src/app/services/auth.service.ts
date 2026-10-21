@@ -35,6 +35,22 @@ export class AuthService {
     );
   }
 
+  // Cierra la sesion en el backend (POST /logout requiere token CSRF).
+  logout(): Observable<void> {
+    const logoutUrl = `${environment.API_URL}logout`;
+
+    return this.http.get<void>(this.csrfUrl, { withCredentials: true }).pipe(
+      switchMap(() => {
+        const token = this.readCookie('XSRF-TOKEN');
+        const headers = token
+          ? new HttpHeaders({ 'X-XSRF-TOKEN': decodeURIComponent(token) })
+          : new HttpHeaders();
+
+        return this.http.post<void>(logoutUrl, {}, { withCredentials: true, headers });
+      }),
+    );
+  }
+
   private readCookie(name: string): string | null {
     const cookie = document.cookie
       .split(';')
