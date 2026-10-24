@@ -28,5 +28,6 @@ export class News {
         this.expirationDate = expirationDate;
         this.newsCategories = newsCategories;
         this.universityBranches = universityBranches;
+        
     }
 }
