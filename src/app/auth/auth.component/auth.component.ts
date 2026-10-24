@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { AuthStateService } from '../../services/auth-state.service';
 import { Users } from '../../domain/Users';
 
 const loginText = {
@@ -61,6 +62,7 @@ const loginText = {
 })
 export class AuthComponent {
   private authService = inject(AuthService);
+  private authState = inject(AuthStateService);
   private router = inject(Router);
   private pageTitle = inject(Title);
 
@@ -85,6 +87,7 @@ export class AuthComponent {
       next: (result: HttpResponse<Users>) => {
         if (result.status === 200) {
           this.isAuthorized.set(true);
+          this.authState.setAuthenticated(this.username.trim());
           setTimeout(() => this.router.navigate(['/menu']), 1500);
         } else {
           this.isAuthorized.set(false);
