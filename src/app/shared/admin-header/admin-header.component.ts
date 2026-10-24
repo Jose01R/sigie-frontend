@@ -14,7 +14,12 @@ import { UiStateService } from '../../services/ui-state.service';
     <header class="admin-topbar">
       <div class="admin-topbar__content">
         <a class="admin-topbar__brand" routerLink="/menu" [attr.aria-label]="text().home">
-          <img src="assets/firma-horizontal-una-linea-negro.jpg" alt="Universidad de Costa Rica" />
+          <img
+            [src]="ui.darkMode()
+              ? 'assets/firma-horizontal-una-linea-negro.png'
+              : 'assets/firma-horizontal-una-linea-negro.jpg'"
+            alt="Universidad de Costa Rica"
+          />
         </a>
         <div class="admin-topbar__actions">
           <button
