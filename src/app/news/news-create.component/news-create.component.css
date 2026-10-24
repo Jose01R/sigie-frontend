@@ -1,0 +1,79 @@
+:host {
+  --page: #e6e6e6; --header: #fff; --card: #fff; --field: #e8f0fe;
+  --text: #202124; --muted: #5f6b72; --border: #8799a3;
+  --accent: #0076a8; --hover: #005d86; --focus: #00b8f0;
+  --footer: #323232; --footer-text: #fff;
+  color: var(--text); display: block; font-family: Roboto, "Segoe UI", Arial, Helvetica, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.news-page { background: var(--page); display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.news-page.dark-mode {
+  --page: #1f292d; --header: #263237; --card: #2e3b40; --field: #202c31;
+  --text: #edf4f6; --muted: #c1cdd1; --border: #60747c;
+  --accent: #32b8ed; --hover: #1798cb; --focus: #51d2ff;
+  --footer: #182226; --footer-text: #eaf1f3;
+}
+.news-main { display: flex; flex: 1; justify-content: center; padding: 2.5rem 1.5rem; }
+.news-card {
+  align-self: flex-start; background: var(--card); border-top: 6px solid #00c0f3;
+  border-radius: 0.35rem; box-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 14%);
+  max-width: 760px; padding: 2.5rem 2.75rem; width: 100%;
+}
+.card-heading { margin-bottom: 2rem; }
+.heading-accent { background: var(--accent); display: block; height: 3px; margin-bottom: 1.25rem; width: 3rem; }
+.eyebrow { color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; margin: 0 0 0.5rem; text-transform: uppercase; }
+h1 { color: var(--text); font-size: clamp(1.65rem, 4vw, 2rem); line-height: 1.2; margin: 0; }
+.intro { color: var(--muted); line-height: 1.55; margin: 0.75rem 0 0; }
+.back-link { color: var(--accent); display: inline-block; font-weight: 700; margin-top: 1rem; text-underline-offset: 0.2em; }
+form { display: grid; gap: 1.25rem; }
+.form-field { display: grid; gap: 0.5rem; }
+label, legend { color: var(--text); font-size: 0.95rem; font-weight: 700; }
+input, textarea, select, button { border-radius: 0.25rem; font: inherit; }
+input:not([type="checkbox"]), textarea, select {
+  background: var(--field); border: 1px solid var(--border); color: var(--text);
+  min-height: 3rem; padding: 0.7rem 0.85rem; width: 100%;
+}
+input[type="file"] { padding: 0.45rem; }
+input[type="file"]::file-selector-button {
+  background: var(--card); border: 1px solid var(--border); border-radius: 0.2rem;
+  color: var(--text); cursor: pointer; margin-right: 0.6rem; padding: 0.4rem 0.65rem;
+}
+input[type="checkbox"] { accent-color: var(--accent); height: 1.1rem; margin: 0; width: 1.1rem; }
+textarea { min-height: 10rem; resize: vertical; }
+input::placeholder, .hint, .optional { color: var(--muted); }
+.date-grid, .selection-row { display: flex; gap: 1rem; }
+.date-grid > * { flex: 1; min-width: 0; }
+.selection-row select { flex: 1; min-width: 0; }
+.visibility-option { align-items: center; display: flex; gap: 0.65rem; }
+fieldset { border: 1px solid var(--border); border-radius: 0.25rem; margin: 0; min-width: 0; padding: 1rem; }
+legend { padding: 0 0.4rem; }
+.secondary-button, .remove-button {
+  background: var(--field); border: 1px solid var(--border); color: var(--text);
+  cursor: pointer; font-weight: 700; min-height: 3rem; padding: 0.65rem 1rem;
+}
+.remove-button { flex: 0 0 auto; min-height: 2.25rem; padding: 0.4rem 0.65rem; }
+.selected-list { display: grid; gap: 0.5rem; list-style: none; margin: 0.85rem 0 0; padding: 0; }
+.selected-list li {
+  align-items: center; background: var(--field); border-left: 3px solid var(--accent);
+  display: flex; gap: 0.75rem; justify-content: space-between; overflow-wrap: anywhere; padding: 0.6rem 0.7rem;
+}
+.hint { font-size: 0.9rem; line-height: 1.5; margin: 0.65rem 0 0; }
+.optional { font-size: 0.85rem; font-weight: 400; }
+.submit-button {
+  background: var(--accent); border: 2px solid var(--accent); color: #fff;
+  cursor: pointer; font-weight: 700; min-height: 3rem; padding: 0.7rem 1rem;
+}
+.submit-button:hover { background: var(--hover); border-color: var(--hover); }
+.secondary-button:disabled, .submit-button:disabled { cursor: not-allowed; opacity: 0.6; }
+.retry-button { width: 100%; }
+.error-message, .success-message { border-left: 4px solid currentColor; line-height: 1.5; margin: 0; padding: 0.75rem 1rem; }
+.error-message { background: rgb(220 40 40 / 8%); color: var(--text); }
+.success-message { background: rgb(0 118 168 / 8%); color: var(--accent); }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .news-main { padding: 2rem 1rem; }
+  .news-card { padding: 2rem 1.5rem; }
+  .date-grid, .selection-row { flex-direction: column; }
+}

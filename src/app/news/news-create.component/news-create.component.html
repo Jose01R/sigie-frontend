@@ -1,0 +1,234 @@
+<div
+  class="news-page"
+  [class.dark-mode]="darkMode"
+  [attr.lang]="language === 'en' ? 'en-US' : 'es'"
+>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" routerLink="/menu" [attr.aria-label]="text.homeLabel">
+        <img
+          [src]="darkMode
+            ? 'assets/firma-horizontal-una-linea-negro.png'
+            : 'assets/firma-horizontal-una-linea-negro.jpg'"
+          [attr.alt]="text.universityName"
+        />
+      </a>
+      <div class="header-actions">
+        <button
+          class="utility-button language-button"
+          type="button"
+          (click)="toggleLanguage()"
+          [attr.aria-label]="text.languageButton"
+        >
+          {{ text.languageButton }}
+        </button>
+        <button
+          class="utility-button theme-button"
+          type="button"
+          (click)="toggleDarkMode()"
+          [attr.aria-label]="darkMode ? text.lightModeButton : text.darkModeButton"
+          [attr.aria-pressed]="darkMode"
+        >
+          <span aria-hidden="true">{{ darkMode ? '☀' : '☾' }}</span>
+          {{ darkMode ? text.lightModeButton : text.darkModeButton }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="news-main">
+    <section class="news-card" aria-labelledby="news-title">
+      <header class="card-heading">
+        <span class="heading-accent" aria-hidden="true"></span>
+        <p class="eyebrow">{{ text.universityName }}</p>
+        <h1 id="news-title">{{ text.title }}</h1>
+        <p class="intro">{{ text.intro }}</p>
+        <a class="back-link" routerLink="/menu">← {{ text.back }}</a>
+      </header>
+
+      <form (ngSubmit)="createNews()">
+        <div class="form-field">
+          <label for="title">{{ text.newsTitle }}</label>
+          <input id="title" name="title" type="text" [(ngModel)]="title" required />
+        </div>
+
+        <div class="form-field">
+          <label for="content">{{ text.content }}</label>
+          <textarea
+            id="content"
+            name="content"
+            [(ngModel)]="content"
+            rows="7"
+            required
+          ></textarea>
+        </div>
+
+        <div class="date-grid">
+          <div class="form-field">
+            <label for="publicationDate">{{ text.publicationDate }}</label>
+            <input
+              id="publicationDate"
+              name="publicationDate"
+              type="date"
+              [(ngModel)]="publicationDate"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="expirationDate">{{ text.expirationDate }}</label>
+            <input
+              id="expirationDate"
+              name="expirationDate"
+              type="date"
+              [(ngModel)]="expirationDate"
+              [min]="publicationDate || null"
+              required
+            />
+          </div>
+        </div>
+
+        <label class="visibility-option">
+          <input name="visible" type="checkbox" [(ngModel)]="visible" />
+          <span>{{ text.visible }}</span>
+        </label>
+
+        <fieldset>
+          <legend>{{ text.categories }}</legend>
+          <div class="selection-row">
+            <select
+              id="category"
+              name="category"
+              [attr.aria-label]="text.selectCategory"
+              [(ngModel)]="selectedCategory"
+            >
+              <option [ngValue]="null">{{ text.selectCategory }}</option>
+              @for (category of newsCategories; track category.name) {
+                <option [ngValue]="category">{{ category.name }}</option>
+              }
+            </select>
+            <button
+              class="secondary-button"
+              type="button"
+              (click)="addCategory()"
+              [disabled]="!selectedCategory"
+            >
+              {{ text.add }}
+            </button>
+          </div>
+          @if (newsCategoriesSelected.length > 0) {
+            <ul class="selected-list" [attr.aria-label]="text.selectedCategories">
+              @for (category of newsCategoriesSelected; track category.name) {
+                <li>
+                  <span>{{ category.name }}</span>
+                  <button
+                    type="button"
+                    class="remove-button"
+                    [attr.aria-label]="text.remove + ' ' + category.name"
+                    (click)="removeCategory(category)"
+                  >
+                    {{ text.remove }}
+                  </button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="hint">{{ text.addCategoryHint }}</p>
+          }
+        </fieldset>
+
+        <fieldset>
+          <legend>{{ text.branches }}</legend>
+          <div class="selection-row">
+            <select
+              id="branch"
+              name="branch"
+              [attr.aria-label]="text.selectBranch"
+              [(ngModel)]="selectedBranch"
+            >
+              <option [ngValue]="null">{{ text.selectBranch }}</option>
+              @for (branch of universityBranches; track branch.name) {
+                <option [ngValue]="branch">{{ branch.name }}</option>
+              }
+            </select>
+            <button
+              class="secondary-button"
+              type="button"
+              (click)="addBranch()"
+              [disabled]="!selectedBranch"
+            >
+              {{ text.add }}
+            </button>
+          </div>
+          @if (universityBranchesSelected.length > 0) {
+            <ul class="selected-list" [attr.aria-label]="text.selectedBranches">
+              @for (branch of universityBranchesSelected; track branch.name) {
+                <li>
+                  <span>{{ branch.name }}</span>
+                  <button
+                    type="button"
+                    class="remove-button"
+                    [attr.aria-label]="text.remove + ' ' + branch.name"
+                    (click)="removeBranch(branch)"
+                  >
+                    {{ text.remove }}
+                  </button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="hint">{{ text.addBranchHint }}</p>
+          }
+        </fieldset>
+
+        <div class="form-field image-field">
+          <label for="image">{{ text.image }} <span class="optional">{{ text.optional }}</span></label>
+          <input
+            id="image"
+            name="image"
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+          />
+          @if (image) {
+            <span class="hint">{{ text.selectedFile }} {{ image.name }}</span>
+          }
+        </div>
+
+        @if (messageError) {
+          <p class="error-message" role="alert">{{ messageError }}</p>
+        }
+        @if (successMessage) {
+          <p class="success-message" role="status">{{ successMessage }}</p>
+        }
+
+        @if (pendingImageNewsId !== null && image && !isSubmitting) {
+          <button class="secondary-button retry-button" type="button" (click)="retryImageUpload()">
+            {{ text.retryImage }}
+          </button>
+        }
+
+        <button class="submit-button" type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? text.submitting : text.create }}
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="rights">{{ text.rights }}</p>
+      <p class="updated">{{ text.updated }}</p>
+      <address>
+        <span>{{ text.contact }}</span>
+        <span>
+          {{ text.email }}
+          <a href="mailto:ci5000@ucr.ac.cr">ci5000@ucr.ac.cr</a>
+        </span>
+        <span>
+          {{ text.phone }}
+          <a href="tel:+50625115000">2511-5000</a>
+        </span>
+      </address>
+    </div>
+  </footer>
+</div>

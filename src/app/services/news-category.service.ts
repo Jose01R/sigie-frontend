@@ -1,11 +1,16 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, map, switchMap, throwError } from 'rxjs';
 import { environment } from '../../environment';
+import { NewsCategory } from '../domain/NewsCategory';
 import { NewsCategoryResumen } from '../domain/NewsCategoryResumen';
 
 /**
- * Acceso a la API de categorias de noticias (UC-A07).
+ * Acceso a la API de categorias de noticias.
+ *
+ * Reune la gestion administrativa (UC-A07: listar con conteo, crear, renombrar,
+ * eliminar) y la consulta simple que alimenta el selector del formulario de
+ * registrar noticia (UC-A03).
  *
  * Las mutaciones (POST/PUT/DELETE) exigen el token CSRF en la cabecera
  * X-XSRF-TOKEN. Como el backend esta en otro origen (localhost:8084), Angular no
@@ -23,6 +28,12 @@ export class NewsCategoryService {
     return this.http
       .get<NewsCategoryResumen[]>(this.apiUrl, { withCredentials: true })
       .pipe(map(categories => categories ?? []));
+  }
+
+  // Lista simple para el selector de categorias de UC-A03 (devuelve la respuesta
+  // completa para distinguir 200 de 204).
+  findAll(): Observable<HttpResponse<NewsCategory[]>> {
+    return this.http.get<NewsCategory[]>(this.apiUrl, { observe: 'response', withCredentials: true });
   }
 
   create(name: string): Observable<NewsCategoryResumen> {
