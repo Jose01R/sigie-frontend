@@ -5,6 +5,7 @@ import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { AuthStateService } from '../../services/auth-state.service';
+import { UiStateService } from '../../services/ui-state.service';
 import { Users } from '../../domain/Users';
 
 const loginText = {
@@ -65,21 +66,23 @@ export class AuthComponent {
   private authState = inject(AuthStateService);
   private router = inject(Router);
   private pageTitle = inject(Title);
+  private ui = inject(UiStateService);
 
   username = '';
   password = '';
   isAuthorized = signal<boolean | null>(null);
-  language = signal<'es' | 'en'>('es');
-  darkMode = signal(false);
+  // Idioma y modo oscuro compartidos: se conservan al navegar a las demas vistas.
+  language = this.ui.language;
+  darkMode = this.ui.darkMode;
   text = computed(() => loginText[this.language()]);
 
   toggleLanguage(): void {
-    this.language.update(language => language === 'es' ? 'en' : 'es');
+    this.ui.toggleLanguage();
     this.pageTitle.setTitle(this.text().documentTitle);
   }
 
   toggleDarkMode(): void {
-    this.darkMode.update(isDark => !isDark);
+    this.ui.toggleDarkMode();
   }
 
   iniciarSesion(): void {

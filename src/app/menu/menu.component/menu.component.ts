@@ -1,36 +1,57 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { AuthStateService } from '../../services/auth-state.service';
+import { NewsService } from '../../services/news.service';
+import { UiStateService } from '../../services/ui-state.service';
+import { NewsSummary } from '../../domain/NewsSummary';
+import { AdminHeaderComponent } from '../../shared/admin-header/admin-header.component';
 
 /**
- * Home de la vista administrativa (UC-A08 "Ver pagina principal administrativa").
- *
- * Por ahora es el esqueleto: saludo con el nombre de la coordinacion, el menu de
- * modulos y las tarjetas de resumen en cero. Los contadores reales (vigentes,
- * programadas, vencidas, ocultas) y las ultimas noticias se conectan en la Fase 2,
- * cuando exista el registro/listado de noticias.
+ * Pagina principal administrativa (UC-A08): saludo a la coordinacion, contadores
+ * reales de noticias por estado (resumen del backend) y accesos a los modulos.
+ * Bilingue y con modo oscuro a traves de UiStateService.
  */
 @Component({
   selector: 'app-menu',
-  imports: [RouterLink],
+  imports: [RouterLink, AdminHeaderComponent],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css',
 })
-export class MenuComponent {
+export class MenuComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly authState = inject(AuthStateService);
+  private readonly newsService = inject(NewsService);
+  private readonly ui = inject(UiStateService);
   private readonly router = inject(Router);
 
   readonly username = this.authState.username;
+  readonly summary = signal<NewsSummary | null>(null);
+  readonly error = signal<string | null>(null);
 
-  // UC-A08: resumen de noticias. Placeholders hasta implementar noticias (Fase 2).
-  readonly summary = [
-    { key: 'vigentes', label: 'Vigentes', value: 0 },
-    { key: 'programadas', label: 'Programadas', value: 0 },
-    { key: 'vencidas', label: 'Vencidas', value: 0 },
-    { key: 'ocultas', label: 'Ocultas', value: 0 },
-  ];
+  readonly t = computed(() => (this.ui.language() === 'es' ? MENU_TEXT.es : MENU_TEXT.en));
+
+  readonly cards = computed(() => {
+    const data = this.summary();
+    const labels = this.t();
+    return [
+      { key: 'vigentes', label: labels.vigentes, value: data?.vigentes ?? 0 },
+      { key: 'programadas', label: labels.programadas, value: data?.programadas ?? 0 },
+      { key: 'vencidas', label: labels.vencidas, value: data?.vencidas ?? 0 },
+      { key: 'ocultas', label: labels.ocultas, value: data?.ocultas ?? 0 },
+    ];
+  });
+
+  ngOnInit(): void {
+    this.newsService.getSummary().subscribe({
+      next: summary => this.summary.set(summary),
+      error: (err: HttpErrorResponse) => {
+        const message = err?.error?.message as string | undefined;
+        this.error.set(message && message.trim() ? message : this.t().loadError);
+      },
+    });
+  }
 
   logout(): void {
     this.authService.logout().subscribe({
@@ -44,3 +65,44 @@ export class MenuComponent {
     this.router.navigate(['']);
   }
 }
+
+const MENU_TEXT = {
+  es: {
+    title: 'Página principal',
+    greeting: 'Bienvenido/a',
+    summaryTitle: 'Resumen de mis noticias',
+    modulesTitle: 'Accesos',
+    logout: 'Cerrar sesión',
+    total: 'Total',
+    vigentes: 'Vigentes',
+    programadas: 'Programadas',
+    vencidas: 'Vencidas',
+    ocultas: 'Ocultas',
+    loadError: 'No se pudo cargar el resumen de noticias.',
+    categoriesName: 'Categorías de noticias',
+    categoriesDesc: 'Registrar, renombrar y eliminar categorías',
+    createName: 'Registrar noticia',
+    createDesc: 'Crear una noticia institucional',
+    myNewsName: 'Mis noticias',
+    myNewsDesc: 'Ver y consultar el estado de mis noticias',
+  },
+  en: {
+    title: 'Home',
+    greeting: 'Welcome',
+    summaryTitle: 'My news summary',
+    modulesTitle: 'Shortcuts',
+    logout: 'Sign out',
+    total: 'Total',
+    vigentes: 'Active',
+    programadas: 'Scheduled',
+    vencidas: 'Expired',
+    ocultas: 'Hidden',
+    loadError: 'The news summary could not be loaded.',
+    categoriesName: 'News categories',
+    categoriesDesc: 'Create, rename and delete categories',
+    createName: 'Create news',
+    createDesc: 'Publish a university news item',
+    myNewsName: 'My news',
+    myNewsDesc: 'View and check the status of my news',
+  },
+} as const;

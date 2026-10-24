@@ -9,6 +9,7 @@ import { News } from '../../domain/News';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
+import { UiStateService } from '../../services/ui-state.service';
 
 const newsCreateText = {
   es: {
@@ -140,6 +141,7 @@ export class NewsCreateComponent implements OnInit {
   private newsCategoryService = inject(NewsCategoryService);
   private universityBranchService = inject(UniversityBranchService);
   private newsService = inject(NewsService);
+  private ui = inject(UiStateService);
 
   newsCategories: NewsCategory[] = [];
   universityBranches: UniversityBranch[] = [];
@@ -159,18 +161,28 @@ export class NewsCreateComponent implements OnInit {
   image: File | null = null;
   isSubmitting = false;
   pendingImageNewsId: number | null = null;
-  language: 'es' | 'en' = 'es';
-  darkMode = false;
-  text = newsCreateText[this.language];
+  // Idioma y modo oscuro compartidos (UiStateService): se conservan entre vistas.
+  get language(): 'es' | 'en' {
+    return this.ui.language();
+  }
+
+  get darkMode(): boolean {
+    return this.ui.darkMode();
+  }
+
+  get text() {
+    return newsCreateText[this.ui.language()];
+  }
 
   toggleLanguage(): void {
-    this.language = this.language === 'es' ? 'en' : 'es';
-    this.text = newsCreateText[this.language];
+    this.ui.toggleLanguage();
     this.pageTitle.setTitle(this.text.documentTitle);
+    this.changeDetector.markForCheck();
   }
 
   toggleDarkMode(): void {
-    this.darkMode = !this.darkMode;
+    this.ui.toggleDarkMode();
+    this.changeDetector.markForCheck();
   }
 
   ngOnInit() {

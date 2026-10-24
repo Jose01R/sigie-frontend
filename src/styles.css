@@ -1,9 +1,114 @@
+/* ===========================================================================
+   SIGIE - estilos globales e identidad visual UCR
+   Paleta institucional (azul UCR + celeste) y tema claro/oscuro mediante
+   variables CSS. El tema se activa con data-theme en <html> (UiStateService).
+   =========================================================================== */
+:root {
+  --ucr-azul: #0a4ea3;
+  --page: #f0efec;
+  --surface: #ffffff;
+  --surface-alt: #f7f7f5;
+  --field: #e8f0fe;
+  --text: #202124;
+  --muted: #5f6b72;
+  --border: #cfd8dc;
+  --accent: #0076a8;
+  --hover: #005d86;
+  --focus: #00b8f0;
+  --header: #ffffff;
+  --footer: #323232;
+  --footer-text: #ffffff;
+
+  --badge-vigente-bg: #e5f4e4;  --badge-vigente-fg: #1e5c2a;
+  --badge-programada-bg: #e7f1fb; --badge-programada-fg: #0a4ea3;
+  --badge-vencida-bg: #fbebeb;  --badge-vencida-fg: #8a1c13;
+  --badge-oculta-bg: #efedec;   --badge-oculta-fg: #555555;
+}
+
+:root[data-theme="dark"] {
+  --page: #1f292d;
+  --surface: #2e3b40;
+  --surface-alt: #263237;
+  --field: #202c31;
+  --text: #edf4f6;
+  --muted: #c1cdd1;
+  --border: #60747c;
+  --accent: #32b8ed;
+  --hover: #1798cb;
+  --focus: #51d2ff;
+  --header: #263237;
+  --footer: #182226;
+  --footer-text: #eaf1f3;
+
+  --badge-vigente-bg: #1c3a24;  --badge-vigente-fg: #a7e2b0;
+  --badge-programada-bg: #16304a; --badge-programada-fg: #9ec8f5;
+  --badge-vencida-bg: #46201f;  --badge-vencida-fg: #f3b4b0;
+  --badge-oculta-bg: #333b3e;   --badge-oculta-fg: #c1cdd1;
+}
+
 html,
 body {
   margin: 0;
   min-height: 100%;
 }
 
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: Roboto, "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* --- Cabecera administrativa compartida (identidad UCR) --------------------- */
+.admin-topbar {
+  background: var(--header);
+  border-bottom: 5px solid var(--ucr-azul);
+}
+:root[data-theme="dark"] .admin-topbar { border-bottom-color: var(--accent); }
+
+.admin-topbar__content {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 0 auto;
+  max-width: 1120px;
+  min-height: 80px;
+  padding: 0.5rem 1.5rem;
+}
+
+.admin-topbar__brand { align-items: center; display: inline-flex; }
+.admin-topbar__brand img { display: block; height: auto; max-width: min(100%, 380px); width: 380px; }
+:root[data-theme="dark"] .admin-topbar__brand img { filter: brightness(0) invert(1); }
+
+.admin-topbar__actions { align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.admin-topbar__button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--accent);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 0.4rem;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.65rem;
+}
+.admin-topbar__button:hover { color: var(--hover); }
+
+@media (max-width: 640px) {
+  .admin-topbar__content { justify-content: center; }
+  .admin-topbar__brand { justify-content: center; width: 100%; }
+  .admin-topbar__brand img { width: 320px; max-width: 100%; }
+  .admin-topbar__actions { justify-content: center; width: 100%; }
+}
+
+/* --- Estilos del formulario de crear noticia (layout propio .news-page) ----- */
 .news-page .site-header {
   background: var(--header);
   border-bottom: 5px solid #005da4;

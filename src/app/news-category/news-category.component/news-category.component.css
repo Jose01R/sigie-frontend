@@ -5,6 +5,19 @@
   box-sizing: border-box;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
 .categories-header h1 {
   margin: 0 0 0.25rem;
   font-size: 1.5rem;
@@ -12,14 +25,14 @@
 
 .categories-header p {
   margin: 0 0 1.25rem;
-  color: #555;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
 .alert {
-  background: #fdecea;
-  border: 1px solid #f5c2c0;
-  color: #8a1c13;
+  background: var(--badge-vencida-bg);
+  border: 1px solid var(--border);
+  color: var(--badge-vencida-fg);
   padding: 0.6rem 0.8rem;
   border-radius: 6px;
   margin-bottom: 1rem;
@@ -50,15 +63,17 @@
 
 input[type='text'] {
   padding: 0.5rem 0.6rem;
-  border: 1px solid #c4c4c4;
+  border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 0.95rem;
   box-sizing: border-box;
+  background: var(--surface);
+  color: var(--text);
 }
 
 input[type='text']:focus {
-  outline: 2px solid #0b5fff;
-  border-color: #0b5fff;
+  outline: 2px solid var(--focus);
+  border-color: var(--focus);
 }
 
 .edit-input {
@@ -75,7 +90,7 @@ input[type='text']:focus {
 .categories-table td {
   text-align: left;
   padding: 0.6rem 0.5rem;
-  border-bottom: 1px solid #e3e3e3;
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 
@@ -83,7 +98,7 @@ input[type='text']:focus {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #666;
+  color: var(--muted);
 }
 
 .num {
@@ -102,39 +117,41 @@ input[type='text']:focus {
 
 .btn {
   padding: 0.4rem 0.7rem;
-  border: 1px solid #c4c4c4;
-  background: #f4f4f4;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
   border-radius: 6px;
   cursor: pointer;
   font-size: 0.85rem;
 }
 
 .btn:hover {
-  background: #ebebeb;
+  border-color: var(--accent);
 }
 
 .btn-primary {
-  background: #0b5fff;
-  border-color: #0b5fff;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: #0a52db;
+  background: var(--hover);
+  border-color: var(--hover);
 }
 
 .btn-danger {
-  background: #fff;
+  background: var(--surface);
   border-color: #d9534f;
   color: #c9302c;
 }
 
 .btn-danger:hover {
-  background: #fdecea;
+  background: var(--badge-vencida-bg);
 }
 
 .muted {
-  color: #777;
+  color: var(--muted);
 }
 
 .empty {

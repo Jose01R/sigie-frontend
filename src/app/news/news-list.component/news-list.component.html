@@ -1,57 +1,61 @@
-<div class="news-list">
-  <header class="list-header">
-    <div>
-      <h1>Mis noticias</h1>
-      <p>Noticias registradas por usted. El estado se calcula según la visibilidad y las fechas.</p>
-    </div>
-    <nav class="header-actions">
-      <a class="btn btn-secondary" routerLink="/menu">Volver al menú</a>
-      <a class="btn btn-primary" routerLink="/news-create">Registrar noticia</a>
-    </nav>
-  </header>
+<div class="admin">
+  <app-admin-header />
 
-  @if (error()) {
-    <p class="alert" role="alert">{{ error() }}</p>
-  }
+  <div class="news-list">
+    <header class="list-header">
+      <div>
+        <a class="back-link" routerLink="/menu">{{ t().back }}</a>
+        <h1>{{ t().title }}</h1>
+        <p>{{ t().intro }}</p>
+      </div>
+      <nav class="header-actions">
+        <a class="btn btn-primary" routerLink="/news-create">{{ t().create }}</a>
+      </nav>
+    </header>
 
-  @if (loading()) {
-    <p class="muted">Cargando…</p>
-  } @else if (items().length === 0) {
-    <p class="muted empty">Aún no ha registrado noticias.</p>
-  } @else {
-    <div class="table-wrap">
-      <table class="news-table">
-        <thead>
-          <tr>
-            <th>Título</th>
-            <th>Categorías</th>
-            <th>Recintos</th>
-            <th>Publicación</th>
-            <th>Expiración</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of items(); track item.newsId) {
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="muted">{{ t().loading }}</p>
+    } @else if (items().length === 0) {
+      <p class="muted empty">{{ t().empty }}</p>
+    } @else {
+      <div class="table-wrap">
+        <table class="news-table">
+          <thead>
             <tr>
-              <td data-label="Título">{{ item.title }}</td>
-              <td data-label="Categorías">{{ item.categories.join(', ') }}</td>
-              <td data-label="Recintos">{{ item.universityBranches.join(', ') }}</td>
-              <td data-label="Publicación">{{ item.publicationDate }}</td>
-              <td data-label="Expiración">{{ item.expirationDate ?? '—' }}</td>
-              <td data-label="Estado">
-                <span [class]="stateClass(item.state)">{{ item.state }}</span>
-              </td>
+              <th>{{ t().colTitle }}</th>
+              <th>{{ t().colCategories }}</th>
+              <th>{{ t().colBranches }}</th>
+              <th>{{ t().colPublication }}</th>
+              <th>{{ t().colExpiration }}</th>
+              <th>{{ t().colState }}</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            @for (item of items(); track item.newsId) {
+              <tr>
+                <td [attr.data-label]="t().colTitle">{{ item.title }}</td>
+                <td [attr.data-label]="t().colCategories">{{ item.categories.join(', ') }}</td>
+                <td [attr.data-label]="t().colBranches">{{ item.universityBranches.join(', ') }}</td>
+                <td [attr.data-label]="t().colPublication">{{ item.publicationDate }}</td>
+                <td [attr.data-label]="t().colExpiration">{{ item.expirationDate ?? '—' }}</td>
+                <td [attr.data-label]="t().colState">
+                  <span [class]="stateClass(item.state)">{{ stateLabel(item.state) }}</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
 
-    <footer class="pager">
-      <button type="button" class="btn btn-secondary" (click)="prev()" [disabled]="!hasPrev()">Anterior</button>
-      <span class="page-info">Página {{ page() + 1 }} de {{ totalPages() }} · {{ totalElements() }} noticia(s)</span>
-      <button type="button" class="btn btn-secondary" (click)="next()" [disabled]="!hasNext()">Siguiente</button>
-    </footer>
-  }
+      <footer class="pager">
+        <button type="button" class="btn btn-secondary" (click)="prev()" [disabled]="!hasPrev()">{{ t().prev }}</button>
+        <span class="page-info">{{ t().pageInfo(page() + 1, totalPages(), totalElements()) }}</span>
+        <button type="button" class="btn btn-secondary" (click)="next()" [disabled]="!hasNext()">{{ t().nextPage }}</button>
+      </footer>
+    }
+  </div>
 </div>

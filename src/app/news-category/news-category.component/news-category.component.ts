@@ -1,22 +1,29 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { NewsCategoryService } from '../../services/news-category.service';
+import { UiStateService } from '../../services/ui-state.service';
 import { NewsCategoryResumen } from '../../domain/NewsCategoryResumen';
+import { AdminHeaderComponent } from '../../shared/admin-header/admin-header.component';
 
 /**
  * Pantalla de gestion de categorias de noticias (UC-A07): listar con su conteo,
  * registrar, renombrar y eliminar. El borrado respeta RN-03 (el backend rechaza
- * con 409 si la categoria tiene noticias asociadas).
+ * con 409 si la categoria tiene noticias asociadas). Bilingue y con modo oscuro
+ * mediante UiStateService.
  */
 @Component({
   selector: 'app-news-category',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink, AdminHeaderComponent],
   templateUrl: './news-category.component.html',
   styleUrl: './news-category.component.css',
 })
 export class NewsCategoryComponent implements OnInit {
   private readonly service = inject(NewsCategoryService);
+  private readonly ui = inject(UiStateService);
+
+  readonly t = computed(() => (this.ui.language() === 'es' ? CATEGORY_TEXT.es : CATEGORY_TEXT.en));
 
   readonly categories = signal<NewsCategoryResumen[]>([]);
   readonly loading = signal(false);
@@ -40,7 +47,7 @@ export class NewsCategoryComponent implements OnInit {
         this.loading.set(false);
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set(this.messageFrom(err, 'No se pudieron cargar las categorías.'));
+        this.error.set(this.messageFrom(err, this.t().loadError));
         this.loading.set(false);
       },
     });
@@ -49,7 +56,7 @@ export class NewsCategoryComponent implements OnInit {
   create(): void {
     const name = this.newName.trim();
     if (!name) {
-      this.error.set('El nombre es obligatorio.');
+      this.error.set(this.t().nameRequired);
       return;
     }
     this.error.set(null);
@@ -58,7 +65,7 @@ export class NewsCategoryComponent implements OnInit {
         this.newName = '';
         this.load();
       },
-      error: (err: HttpErrorResponse) => this.error.set(this.messageFrom(err, 'No se pudo registrar la categoría.')),
+      error: (err: HttpErrorResponse) => this.error.set(this.messageFrom(err, this.t().createError)),
     });
   }
 
@@ -76,7 +83,7 @@ export class NewsCategoryComponent implements OnInit {
   saveEdit(id: number): void {
     const name = this.editName.trim();
     if (!name) {
-      this.error.set('El nombre es obligatorio.');
+      this.error.set(this.t().nameRequired);
       return;
     }
     this.service.rename(id, name).subscribe({
@@ -84,18 +91,18 @@ export class NewsCategoryComponent implements OnInit {
         this.cancelEdit();
         this.load();
       },
-      error: (err: HttpErrorResponse) => this.error.set(this.messageFrom(err, 'No se pudo renombrar la categoría.')),
+      error: (err: HttpErrorResponse) => this.error.set(this.messageFrom(err, this.t().renameError)),
     });
   }
 
   remove(category: NewsCategoryResumen): void {
-    const confirmed = confirm(`¿Eliminar la categoría "${category.name}"?`);
+    const confirmed = confirm(this.t().confirmDelete(category.name));
     if (!confirmed) {
       return;
     }
     this.service.delete(category.newsCategoryId).subscribe({
       next: () => this.load(),
-      error: (err: HttpErrorResponse) => this.error.set(this.messageFrom(err, 'No se pudo eliminar la categoría.')),
+      error: (err: HttpErrorResponse) => this.error.set(this.messageFrom(err, this.t().deleteError)),
     });
   }
 
@@ -106,3 +113,52 @@ export class NewsCategoryComponent implements OnInit {
     return backendMessage && backendMessage.trim().length > 0 ? backendMessage : fallback;
   }
 }
+
+const CATEGORY_TEXT = {
+  es: {
+    back: '← Volver al menú',
+    title: 'Categorías de noticias',
+    intro: 'Registre, renombre o elimine las categorías. Una categoría con noticias asociadas no puede eliminarse.',
+    newLabel: 'Nueva categoría',
+    newPlaceholder: 'Nombre de la categoría',
+    register: 'Registrar',
+    loading: 'Cargando…',
+    colName: 'Categoría',
+    colCount: 'Noticias',
+    colActions: 'Acciones',
+    save: 'Guardar',
+    cancel: 'Cancelar',
+    rename: 'Renombrar',
+    delete: 'Eliminar',
+    empty: 'No hay categorías registradas.',
+    nameRequired: 'El nombre es obligatorio.',
+    loadError: 'No se pudieron cargar las categorías.',
+    createError: 'No se pudo registrar la categoría.',
+    renameError: 'No se pudo renombrar la categoría.',
+    deleteError: 'No se pudo eliminar la categoría.',
+    confirmDelete: (name: string) => `¿Eliminar la categoría "${name}"?`,
+  },
+  en: {
+    back: '← Back to menu',
+    title: 'News categories',
+    intro: 'Create, rename or delete categories. A category with associated news cannot be deleted.',
+    newLabel: 'New category',
+    newPlaceholder: 'Category name',
+    register: 'Create',
+    loading: 'Loading…',
+    colName: 'Category',
+    colCount: 'News',
+    colActions: 'Actions',
+    save: 'Save',
+    cancel: 'Cancel',
+    rename: 'Rename',
+    delete: 'Delete',
+    empty: 'No categories yet.',
+    nameRequired: 'The name is required.',
+    loadError: 'Categories could not be loaded.',
+    createError: 'The category could not be created.',
+    renameError: 'The category could not be renamed.',
+    deleteError: 'The category could not be deleted.',
+    confirmDelete: (name: string) => `Delete the category "${name}"?`,
+  },
+} as const;

@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { environment } from '../../environment';
 import { News } from '../domain/News';
 import { NewsPage } from '../domain/NewsPage';
+import { NewsSummary } from '../domain/NewsSummary';
 
 @Injectable({ providedIn: 'root' })
 export class NewsService {
@@ -16,6 +17,11 @@ export class NewsService {
   // Listado paginado de las noticias propias (UC-A01). GET no requiere token CSRF.
   getMyNews(page: number): Observable<NewsPage> {
     return this.http.get<NewsPage>(`${this.apiUrlNews}?page=${page}`, { withCredentials: true });
+  }
+
+  // Resumen por estado para los contadores del home (UC-A08).
+  getSummary(): Observable<NewsSummary> {
+    return this.http.get<NewsSummary>(`${this.apiUrlNews}/summary`, { withCredentials: true });
   }
 
   createNews(news: News): Observable<HttpResponse<number>> {

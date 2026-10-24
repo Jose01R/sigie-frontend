@@ -14,6 +14,19 @@
   margin-bottom: 1.25rem;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
 .list-header h1 {
   margin: 0 0 0.25rem;
   font-size: 1.5rem;
@@ -21,7 +34,7 @@
 
 .list-header p {
   margin: 0;
-  color: #555;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -42,14 +55,18 @@
 }
 
 .btn-primary {
-  background: #0a4ea3;
+  background: var(--accent);
   color: #fff;
 }
 
+.btn-primary:hover {
+  background: var(--hover);
+}
+
 .btn-secondary {
-  background: #fff;
-  color: #0a4ea3;
-  border-color: #0a4ea3;
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn:disabled {
@@ -58,9 +75,9 @@
 }
 
 .alert {
-  background: #fdecea;
-  border: 1px solid #f5c2c0;
-  color: #8a1c13;
+  background: var(--badge-vencida-bg);
+  border: 1px solid var(--border);
+  color: var(--badge-vencida-fg);
   padding: 0.6rem 0.8rem;
   border-radius: 6px;
   margin-bottom: 1rem;
@@ -68,7 +85,7 @@
 }
 
 .muted {
-  color: #666;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
@@ -91,14 +108,14 @@
 .news-table td {
   text-align: left;
   padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid #e3e3e3;
+  border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 
 .news-table th {
   font-weight: 600;
-  color: #333;
-  background: #f7f7f5;
+  color: var(--text);
+  background: var(--surface-alt);
 }
 
 .badge {
@@ -111,23 +128,23 @@
 }
 
 .badge-vigente {
-  background: #e5f4e4;
-  color: #1e5c2a;
+  background: var(--badge-vigente-bg);
+  color: var(--badge-vigente-fg);
 }
 
 .badge-programada {
-  background: #e7f1fb;
-  color: #0a4ea3;
+  background: var(--badge-programada-bg);
+  color: var(--badge-programada-fg);
 }
 
 .badge-vencida {
-  background: #fbebeb;
-  color: #8a1c13;
+  background: var(--badge-vencida-bg);
+  color: var(--badge-vencida-fg);
 }
 
 .badge-oculta {
-  background: #efedec;
-  color: #555;
+  background: var(--badge-oculta-bg);
+  color: var(--badge-oculta-fg);
 }
 
 .pager {
@@ -141,7 +158,7 @@
 
 .page-info {
   font-size: 0.85rem;
-  color: #555;
+  color: var(--muted);
 }
 
 /* En pantallas angostas, la tabla se muestra como tarjetas apiladas. */
@@ -160,7 +177,7 @@
   }
 
   .news-table tr {
-    border: 1px solid #e3e3e3;
+    border: 1px solid var(--border);
     border-radius: 8px;
     margin-bottom: 0.75rem;
     padding: 0.5rem 0.75rem;
@@ -177,6 +194,6 @@
   .news-table td::before {
     content: attr(data-label);
     font-weight: 600;
-    color: #333;
+    color: var(--text);
   }
 }

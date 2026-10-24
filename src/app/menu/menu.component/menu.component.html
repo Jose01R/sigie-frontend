@@ -1,53 +1,47 @@
 <div class="admin">
-  <header class="admin-header">
-    <div class="brand">
-      <span class="brand-title">SIGIE</span>
-      <span class="brand-sub">Panel administrativo</span>
-    </div>
-    <div class="session">
-      @if (username()) {
-        <span class="user">{{ username() }}</span>
-      }
-      <button type="button" class="btn btn-logout" (click)="logout()">Cerrar sesión</button>
-    </div>
-  </header>
+  <app-admin-header />
 
   <main class="admin-main">
     <section class="welcome">
-      <h1>Página principal</h1>
-      <p>
-        Bienvenido/a@if (username()) {, <strong>{{ username() }}</strong>}.
-        Recinto: <span class="placeholder">—</span>
-      </p>
+      <div>
+        <h1>{{ t().title }}</h1>
+        <p>
+          {{ t().greeting }}@if (username()) {, <strong>{{ username() }}</strong>}.
+        </p>
+      </div>
+      <button type="button" class="btn btn-logout" (click)="logout()">{{ t().logout }}</button>
     </section>
 
-    <section class="summary" aria-label="Resumen de noticias">
-      <h2>Resumen de mis noticias</h2>
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    <section class="summary" aria-label="{{ t().summaryTitle }}">
+      <h2>{{ t().summaryTitle }}</h2>
       <div class="cards">
-        @for (item of summary; track item.key) {
+        @for (item of cards(); track item.key) {
           <article class="card">
             <span class="card-value">{{ item.value }}</span>
             <span class="card-label">{{ item.label }}</span>
           </article>
         }
       </div>
-      <p class="note">Los contadores y las últimas noticias se mostrarán cuando se implemente el módulo de noticias.</p>
     </section>
 
-    <section class="modules" aria-label="Módulos">
-      <h2>Accesos</h2>
+    <section class="modules" aria-label="{{ t().modulesTitle }}">
+      <h2>{{ t().modulesTitle }}</h2>
       <nav class="module-grid">
-        <a class="module" routerLink="/news-categories">
-          <span class="module-name">Categorías de noticias</span>
-          <span class="module-desc">Registrar, renombrar y eliminar categorías</span>
-        </a>
         <a class="module" routerLink="/news-create">
-          <span class="module-name">Registrar noticia</span>
-          <span class="module-desc">Crear una noticia institucional</span>
+          <span class="module-name">{{ t().createName }}</span>
+          <span class="module-desc">{{ t().createDesc }}</span>
         </a>
         <a class="module" routerLink="/news">
-          <span class="module-name">Mis noticias</span>
-          <span class="module-desc">Ver y consultar el estado de mis noticias</span>
+          <span class="module-name">{{ t().myNewsName }}</span>
+          <span class="module-desc">{{ t().myNewsDesc }}</span>
+        </a>
+        <a class="module" routerLink="/news-categories">
+          <span class="module-name">{{ t().categoriesName }}</span>
+          <span class="module-desc">{{ t().categoriesDesc }}</span>
         </a>
       </nav>
     </section>

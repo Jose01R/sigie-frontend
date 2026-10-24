@@ -1,70 +1,21 @@
 .admin {
   min-height: 100vh;
-  background: #f5f6f8;
   box-sizing: border-box;
-}
-
-.admin-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.9rem 1.25rem;
-  background: #11315c;
-  color: #fff;
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.brand-title {
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: 0.04em;
-}
-
-.brand-sub {
-  font-size: 0.8rem;
-  opacity: 0.85;
-}
-
-.session {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.user {
-  font-size: 0.9rem;
-}
-
-.btn {
-  padding: 0.45rem 0.8rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.btn-logout {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.6);
-  color: #fff;
-}
-
-.btn-logout:hover {
-  background: rgba(255, 255, 255, 0.12);
 }
 
 .admin-main {
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 1.5rem 1rem;
   box-sizing: border-box;
+}
+
+.welcome {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .welcome h1 {
@@ -74,11 +25,32 @@
 
 .welcome p {
   margin: 0;
-  color: #444;
+  color: var(--muted);
 }
 
-.placeholder {
-  color: #999;
+.btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-logout:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.alert {
+  background: var(--badge-vencida-bg);
+  border: 1px solid var(--border);
+  color: var(--badge-vencida-fg);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  font-size: 0.9rem;
 }
 
 .summary,
@@ -90,7 +62,7 @@
 .modules h2 {
   font-size: 1rem;
   margin: 0 0 0.75rem;
-  color: #333;
+  color: var(--text);
 }
 
 .cards {
@@ -105,27 +77,24 @@
   align-items: center;
   gap: 0.25rem;
   padding: 1rem 0.5rem;
-  background: #fff;
-  border: 1px solid #e3e3e3;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--ucr-azul);
   border-radius: 8px;
 }
 
 .card-value {
   font-size: 1.6rem;
   font-weight: 700;
-  color: #11315c;
+  color: var(--ucr-azul);
 }
+
+:root[data-theme="dark"] .card-value { color: var(--accent); }
 
 .card-label {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--muted);
   text-align: center;
-}
-
-.note {
-  margin: 0.75rem 0 0;
-  font-size: 0.8rem;
-  color: #888;
 }
 
 .module-grid {
@@ -139,35 +108,28 @@
   flex-direction: column;
   gap: 0.3rem;
   padding: 1rem;
-  background: #fff;
-  border: 1px solid #e3e3e3;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   text-decoration: none;
   color: inherit;
 }
 
 a.module:hover {
-  border-color: #11315c;
-  box-shadow: 0 1px 4px rgba(17, 49, 92, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .module-name {
   font-weight: 600;
-  color: #11315c;
+  color: var(--ucr-azul);
 }
+
+:root[data-theme="dark"] .module-name { color: var(--accent); }
 
 .module-desc {
   font-size: 0.8rem;
-  color: #666;
-}
-
-.module-disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.module-disabled .module-name {
-  color: #555;
+  color: var(--muted);
 }
 
 @media (max-width: 640px) {
