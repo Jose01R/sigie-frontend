@@ -3,3 +3,43 @@ body {
   margin: 0;
   min-height: 100%;
 }
+
+.news-page .site-header {
+  background: var(--header);
+  border-bottom: 5px solid #005da4;
+}
+.news-page.dark-mode .site-header { border-color: #32b8ed; }
+.news-page .header-content {
+  align-items: center; display: flex; justify-content: space-between; margin: 0 auto;
+  max-width: 1120px; min-height: 88px; padding: 0 2rem;
+}
+.news-page .brand { align-items: center; display: inline-flex; flex: 0 1 auto; }
+.news-page .brand img { display: block; height: auto; max-width: min(100%, 440px); width: 440px; }
+.news-page.dark-mode .brand img { filter: brightness(0) invert(1); }
+.news-page .header-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+.news-page .utility-button {
+  align-items: center; background: transparent; border: 1px solid transparent; border-radius: 0.25rem;
+  color: var(--accent); cursor: pointer; display: inline-flex; font: inherit; font-size: 0.9rem;
+  font-weight: 700; gap: 0.4rem; justify-content: center; min-height: 2.75rem; padding: 0.5rem 0.65rem; width: auto;
+}
+.news-page .site-footer {
+  background: var(--footer); color: var(--footer-text); min-height: 60px; padding: 1.25rem 1.5rem;
+}
+.news-page .footer-content {
+  align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between;
+  margin: 0 auto; max-width: 1120px;
+}
+.news-page .rights, .news-page .updated { font-size: 0.8rem; line-height: 1.5; margin: 0; }
+.news-page .updated { color: var(--muted); }
+.news-page address {
+  display: flex; flex-wrap: wrap; font-size: 0.8rem; font-style: normal; gap: 0.35rem 1.25rem; line-height: 1.5;
+}
+.news-page .site-footer a { color: var(--footer-text); text-underline-offset: 0.15em; }
+@media (max-width: 640px) {
+  .news-page .header-content { flex-wrap: wrap; gap: 0.5rem 0.75rem; justify-content: center; padding: 0.75rem 1rem; }
+  .news-page .brand { justify-content: center; width: 100%; }
+  .news-page .brand img { max-width: 100%; width: 340px; }
+  .news-page .header-actions { justify-content: center; width: 100%; }
+  .news-page .footer-content, .news-page address { align-items: flex-start; flex-direction: column; }
+  .news-page .footer-content { gap: 0.65rem; }
+}
