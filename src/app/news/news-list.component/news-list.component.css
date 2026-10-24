@@ -1,0 +1,182 @@
+.news-list {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.list-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.list-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.list-header p {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: #0a4ea3;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #0a4ea3;
+  border-color: #0a4ea3;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.alert {
+  background: #fdecea;
+  border: 1px solid #f5c2c0;
+  color: #8a1c13;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.empty {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.news-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.news-table th,
+.news-table td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #e3e3e3;
+  vertical-align: top;
+}
+
+.news-table th {
+  font-weight: 600;
+  color: #333;
+  background: #f7f7f5;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-vigente {
+  background: #e5f4e4;
+  color: #1e5c2a;
+}
+
+.badge-programada {
+  background: #e7f1fb;
+  color: #0a4ea3;
+}
+
+.badge-vencida {
+  background: #fbebeb;
+  color: #8a1c13;
+}
+
+.badge-oculta {
+  background: #efedec;
+  color: #555;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.page-info {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* En pantallas angostas, la tabla se muestra como tarjetas apiladas. */
+@media (max-width: 640px) {
+  .news-table thead {
+    display: none;
+  }
+
+  .news-table,
+  .news-table tbody,
+  .news-table tr,
+  .news-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .news-table tr {
+    border: 1px solid #e3e3e3;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .news-table td {
+    border: none;
+    padding: 0.3rem 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .news-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #333;
+  }
+}

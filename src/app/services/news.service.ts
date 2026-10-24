@@ -3,13 +3,20 @@ import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { environment } from '../../environment';
 import { News } from '../domain/News';
+import { NewsPage } from '../domain/NewsPage';
 
 @Injectable({ providedIn: 'root' })
 export class NewsService {
+  private apiUrlNews = `${environment.API_URL}news`;
   private apiUrlCreateNews = `${environment.API_URL}news/create`;
   private apiUrlAddImage = `${environment.API_URL}news/assignImage`;
 
   constructor(private http: HttpClient) {}
+
+  // Listado paginado de las noticias propias (UC-A01). GET no requiere token CSRF.
+  getMyNews(page: number): Observable<NewsPage> {
+    return this.http.get<NewsPage>(`${this.apiUrlNews}?page=${page}`, { withCredentials: true });
+  }
 
   createNews(news: News): Observable<HttpResponse<number>> {
     return this.withCsrfToken(headers =>
