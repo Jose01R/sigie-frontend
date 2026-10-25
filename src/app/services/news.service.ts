@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { environment } from '../../environment';
 import { News } from '../domain/News';
+import { NewsListItem } from '../domain/NewsListItem';
 import { NewsPage } from '../domain/NewsPage';
 import { NewsSummary } from '../domain/NewsSummary';
 
@@ -14,9 +15,11 @@ export class NewsService {
 
   constructor(private http: HttpClient) {}
 
-  // Listado paginado de las noticias propias (UC-A01). GET no requiere token CSRF.
-  getMyNews(page: number): Observable<NewsPage> {
-    return this.http.get<NewsPage>(`${this.apiUrlNews}?page=${page}`, { withCredentials: true });
+  // Listado paginado de las noticias propias (UC-A01). Permite consultar activas o papelera (UC-A09).
+  getMyNews(page: number, active: boolean = true): Observable<NewsPage> {
+    return this.http.get<NewsPage>(`${this.apiUrlNews}?page=${page}&active=${active}`, {
+      withCredentials: true,
+    });
   }
 
   // Resumen por estado para los contadores del home (UC-A08).
@@ -43,6 +46,44 @@ export class NewsService {
       this.http.post(this.apiUrlAddImage, body, {
         observe: 'response',
         responseType: 'text',
+        withCredentials: true,
+        headers,
+      }),
+    );
+  }
+
+  // Alternar o actualizar visibilidad de una noticia (UC-A05).
+  toggleVisibility(newsId: number, visible?: boolean): Observable<HttpResponse<NewsListItem>> {
+    const url =
+      visible !== undefined
+        ? `${this.apiUrlNews}/${newsId}/visibility?visible=${visible}`
+        : `${this.apiUrlNews}/${newsId}/visibility`;
+
+    return this.withCsrfToken(headers =>
+      this.http.patch<NewsListItem>(url, {}, {
+        observe: 'response',
+        withCredentials: true,
+        headers,
+      }),
+    );
+  }
+
+  // Borrado logico de una noticia (UC-A06, active = false).
+  deleteNews(newsId: number): Observable<HttpResponse<void>> {
+    return this.withCsrfToken(headers =>
+      this.http.delete<void>(`${this.apiUrlNews}/${newsId}`, {
+        observe: 'response',
+        withCredentials: true,
+        headers,
+      }),
+    );
+  }
+
+  // Restauracion de una noticia eliminada (UC-A09, active = true, visible = false por S11).
+  restoreNews(newsId: number): Observable<HttpResponse<NewsListItem>> {
+    return this.withCsrfToken(headers =>
+      this.http.patch<NewsListItem>(`${this.apiUrlNews}/${newsId}/restore`, {}, {
+        observe: 'response',
         withCredentials: true,
         headers,
       }),

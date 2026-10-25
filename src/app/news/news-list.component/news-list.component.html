@@ -5,22 +5,36 @@
     <header class="list-header">
       <div>
         <a class="back-link" routerLink="/menu">{{ t().back }}</a>
-        <h1>{{ t().title }}</h1>
-        <p>{{ t().intro }}</p>
+        <h1>{{ showTrash() ? t().trashTitle : t().title }}</h1>
+        <p>{{ showTrash() ? t().trashIntro : t().intro }}</p>
       </div>
       <nav class="header-actions">
-        <a class="btn btn-primary" routerLink="/news-create">{{ t().create }}</a>
+        <button
+          type="button"
+          class="btn btn-secondary btn-trash-toggle"
+          (click)="toggleTrash()"
+          [class.active]="showTrash()"
+        >
+          {{ showTrash() ? t().viewActive : t().viewTrash }}
+        </button>
+        @if (!showTrash()) {
+          <a class="btn btn-primary" routerLink="/news-create">{{ t().create }}</a>
+        }
       </nav>
     </header>
 
     @if (error()) {
-      <p class="alert" role="alert">{{ error() }}</p>
+      <p class="alert alert-error" role="alert">{{ error() }}</p>
+    }
+
+    @if (success()) {
+      <p class="alert alert-success" role="status">{{ success() }}</p>
     }
 
     @if (loading()) {
       <p class="muted">{{ t().loading }}</p>
     } @else if (items().length === 0) {
-      <p class="muted empty">{{ t().empty }}</p>
+      <p class="muted empty">{{ showTrash() ? t().emptyTrash : t().empty }}</p>
     } @else {
       <div class="table-wrap">
         <table class="news-table">
@@ -32,18 +46,48 @@
               <th>{{ t().colPublication }}</th>
               <th>{{ t().colExpiration }}</th>
               <th>{{ t().colState }}</th>
+              <th class="actions-col">{{ t().colActions }}</th>
             </tr>
           </thead>
           <tbody>
             @for (item of items(); track item.newsId) {
               <tr>
-                <td [attr.data-label]="t().colTitle">{{ item.title }}</td>
+                <td [attr.data-label]="t().colTitle" class="cell-title">{{ item.title }}</td>
                 <td [attr.data-label]="t().colCategories">{{ item.categories.join(', ') }}</td>
                 <td [attr.data-label]="t().colBranches">{{ item.universityBranches.join(', ') }}</td>
                 <td [attr.data-label]="t().colPublication">{{ item.publicationDate }}</td>
                 <td [attr.data-label]="t().colExpiration">{{ item.expirationDate ?? '—' }}</td>
                 <td [attr.data-label]="t().colState">
                   <span [class]="stateClass(item.state)">{{ stateLabel(item.state) }}</span>
+                </td>
+                <td [attr.data-label]="t().colActions" class="actions-col">
+                  @if (!showTrash()) {
+                    <button
+                      type="button"
+                      class="btn btn-action"
+                      (click)="toggleVisibility(item)"
+                      [title]="item.visible ? t().actionHide : t().actionShow"
+                    >
+                      {{ item.visible ? t().actionHide : t().actionShow }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-action btn-danger"
+                      (click)="remove(item)"
+                      [title]="t().actionDelete"
+                    >
+                      {{ t().actionDelete }}
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn btn-action btn-restore"
+                      (click)="restore(item)"
+                      [title]="t().actionRestore"
+                    >
+                      {{ t().actionRestore }}
+                    </button>
+                  }
                 </td>
               </tr>
             }
