@@ -1,7 +1,9 @@
-export class NewsCategory{
-    name:string; 
+export class NewsCategory {
+  newsCategoryId?: number;
+  name: string;
 
-    constructor(name:string){
-        this.name = name; 
-    }
+  constructor(name: string, newsCategoryId?: number) {
+    this.name = name;
+    this.newsCategoryId = newsCategoryId;
+  }
 }

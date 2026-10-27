@@ -1,7 +1,9 @@
-export class UniversityBranch{
-    name: string; 
+export class UniversityBranch {
+  universityBranchId?: number;
+  name: string;
 
-    constructor(name:string){
-        this.name = name; 
-    }
+  constructor(name: string, universityBranchId?: number) {
+    this.name = name;
+    this.universityBranchId = universityBranchId;
+  }
 }

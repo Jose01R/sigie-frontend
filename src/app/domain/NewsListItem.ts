@@ -12,4 +12,5 @@ export interface NewsListItem {
   state: 'VIGENTE' | 'PROGRAMADA' | 'VENCIDA' | 'OCULTA';
   categories: string[];
   universityBranches: string[];
+  content?: string | null;
 }

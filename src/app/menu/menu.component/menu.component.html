@@ -28,6 +28,38 @@
       </div>
     </section>
 
+    <section class="recent" aria-label="{{ t().recentTitle }}">
+      <div class="recent-header">
+        <h2>{{ t().recentTitle }}</h2>
+        <a class="recent-link" routerLink="/news">{{ t().viewAllNews }} →</a>
+      </div>
+      @if (recentNews().length === 0) {
+        <p class="muted empty-recent">{{ t().emptyRecent }}</p>
+      } @else {
+        <div class="recent-list">
+          @for (item of recentNews(); track item.newsId) {
+            <article class="recent-item">
+              <div class="recent-main">
+                <div class="recent-top">
+                  <span [class]="stateClass(item.state)">{{ stateLabel(item.state) }}</span>
+                  <span class="recent-date">{{ item.publicationDate }}</span>
+                </div>
+                <h3 class="recent-title">{{ item.title }}</h3>
+                <div class="recent-meta">
+                  @if (item.categories.length > 0) {
+                    <span><strong>Categorías:</strong> {{ item.categories.join(', ') }}</span>
+                  }
+                  @if (item.universityBranches.length > 0) {
+                    <span><strong>Recintos:</strong> {{ item.universityBranches.join(', ') }}</span>
+                  }
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
     <section class="modules" aria-label="{{ t().modulesTitle }}">
       <h2>{{ t().modulesTitle }}</h2>
       <nav class="module-grid">

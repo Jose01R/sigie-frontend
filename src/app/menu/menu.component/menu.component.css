@@ -54,11 +54,13 @@
 }
 
 .summary,
+.recent,
 .modules {
   margin-top: 1.75rem;
 }
 
 .summary h2,
+.recent-header h2,
 .modules h2 {
   font-size: 1rem;
   margin: 0 0 0.75rem;
@@ -97,6 +99,73 @@
   text-align: center;
 }
 
+.recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-header h2 { margin: 0; }
+
+.recent-link {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.recent-link:hover { text-decoration: underline; }
+
+.empty-recent {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.5rem 0;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.recent-item {
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.recent-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.recent-date {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.recent-title {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.recent-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .module-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -131,6 +200,19 @@ a.module:hover {
   font-size: 0.8rem;
   color: var(--muted);
 }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-vigente { background: var(--badge-vigente-bg); color: var(--badge-vigente-fg); }
+.badge-programada { background: var(--badge-programada-bg); color: var(--badge-programada-fg); }
+.badge-vencida { background: var(--badge-vencida-bg); color: var(--badge-vencida-fg); }
+.badge-oculta { background: var(--badge-oculta-bg); color: var(--badge-oculta-fg); }
 
 @media (max-width: 640px) {
   .cards {

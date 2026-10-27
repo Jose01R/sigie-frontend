@@ -23,6 +23,75 @@
       </nav>
     </header>
 
+    <!-- Barra de filtros avanzados y busqueda multicriterio (UC-A02) -->
+    <section class="filters-card" aria-label="{{ t().filterTitle }}">
+      <div class="filters-grid">
+        <div class="filter-item filter-title">
+          <input
+            type="text"
+            [(ngModel)]="filterTitle"
+            [placeholder]="t().searchTitlePlaceholder"
+            (keyup.enter)="applyFilters()"
+          />
+        </div>
+
+        <div class="filter-item">
+          <select [(ngModel)]="filterCategoryId" (change)="applyFilters()">
+            <option [ngValue]="null">{{ t().categoryPlaceholder }}</option>
+            @for (cat of categories(); track cat.name) {
+              <option [ngValue]="cat.newsCategoryId">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <select [(ngModel)]="filterBranchId" (change)="applyFilters()">
+            <option [ngValue]="null">{{ t().branchPlaceholder }}</option>
+            @for (branch of branches(); track branch.name) {
+              <option [ngValue]="branch.universityBranchId">{{ branch.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-item filter-date">
+          <input
+            type="date"
+            [(ngModel)]="filterStartDate"
+            [title]="t().dateFrom"
+            (change)="applyFilters()"
+          />
+        </div>
+
+        <div class="filter-item filter-date">
+          <input
+            type="date"
+            [(ngModel)]="filterEndDate"
+            [title]="t().dateTo"
+            (change)="applyFilters()"
+          />
+        </div>
+
+        <div class="filter-item">
+          <select [(ngModel)]="filterState" (change)="applyFilters()">
+            <option value="TODOS">{{ t().stateAll }}</option>
+            <option value="VIGENTE">{{ t().states.VIGENTE }}</option>
+            <option value="PROGRAMADA">{{ t().states.PROGRAMADA }}</option>
+            <option value="VENCIDA">{{ t().states.VENCIDA }}</option>
+            <option value="OCULTA">{{ t().states.OCULTA }}</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" class="btn btn-primary" (click)="applyFilters()">
+            {{ t().filterBtn }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="clearFilters()">
+            {{ t().clearBtn }}
+          </button>
+        </div>
+      </div>
+    </section>
+
     @if (error()) {
       <p class="alert alert-error" role="alert">{{ error() }}</p>
     }
@@ -64,6 +133,14 @@
                   @if (!showTrash()) {
                     <button
                       type="button"
+                      class="btn btn-action btn-edit"
+                      (click)="openEditModal(item)"
+                      [title]="t().actionEdit"
+                    >
+                      {{ t().actionEdit }}
+                    </button>
+                    <button
+                      type="button"
                       class="btn btn-action"
                       (click)="toggleVisibility(item)"
                       [title]="item.visible ? t().actionHide : t().actionShow"
@@ -101,5 +178,13 @@
         <button type="button" class="btn btn-secondary" (click)="next()" [disabled]="!hasNext()">{{ t().nextPage }}</button>
       </footer>
     }
+
+    <!-- Modal reactivo de modificacion de noticia (UC-A04) -->
+    <app-news-edit-modal
+      [newsId]="editingNewsId()"
+      [isOpen]="isEditModalOpen()"
+      (closed)="closeEditModal()"
+      (saved)="onNewsUpdated($event)"
+    />
   </div>
 </div>

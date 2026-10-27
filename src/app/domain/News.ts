@@ -3,11 +3,13 @@ import { UniversityBranch } from './UniversityBranch';
 import { Users } from './Users';
 
 export class News {
+    newsId?: number;
     title: string;
     content: string;
     publicationDate: string;
     visible: boolean;
     expirationDate: string;
+    image?: string | null;
     newsCategories: Array<NewsCategory> = [];
     universityBranches: Array<UniversityBranch> = [];
 

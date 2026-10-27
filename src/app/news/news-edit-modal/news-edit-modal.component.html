@@ -1,0 +1,138 @@
+@if (isOpen) {
+  <div class="modal-backdrop" (click)="close()" role="dialog" aria-modal="true" [attr.aria-label]="t().modalTitle">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <div>
+          <h2 class="modal-title">{{ t().modalTitle }}</h2>
+          <p class="modal-intro">{{ t().modalIntro }}</p>
+        </div>
+        <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="t().cancelBtn">&times;</button>
+      </header>
+
+      @if (loading()) {
+        <div class="modal-loading">
+          <p class="muted">{{ t().loading }}</p>
+        </div>
+      } @else {
+        @if (errorMessage()) {
+          <div class="alert alert-error" role="alert">{{ errorMessage() }}</div>
+        }
+        @if (imageError()) {
+          <div class="alert alert-error" role="alert">{{ imageError() }}</div>
+        }
+
+        <form [formGroup]="editForm" (ngSubmit)="save()" class="edit-form">
+          <div class="form-field">
+            <label for="edit-title">{{ t().titleLabel }} *</label>
+            <input id="edit-title" type="text" formControlName="title" maxlength="200" required />
+          </div>
+
+          <div class="form-field">
+            <label for="edit-content">{{ t().contentLabel }} *</label>
+            <textarea id="edit-content" formControlName="content" rows="4" required></textarea>
+          </div>
+
+          <div class="date-grid">
+            <div class="form-field">
+              <label for="edit-publicationDate">{{ t().pubDateLabel }} *</label>
+              <input id="edit-publicationDate" type="date" formControlName="publicationDate" required />
+            </div>
+            <div class="form-field">
+              <label for="edit-expirationDate">{{ t().expDateLabel }} *</label>
+              <input id="edit-expirationDate" type="date" formControlName="expirationDate" required />
+            </div>
+          </div>
+
+          <div class="form-field visibility-field">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="visible" />
+              <span>{{ t().visibleLabel }}</span>
+            </label>
+          </div>
+
+          <!-- Selector de categorias (UC-A04) -->
+          <fieldset class="catalog-fieldset">
+            <legend>{{ t().categoriesLegend }} *</legend>
+            <div class="selection-row">
+              <select [(ngModel)]="selectedCategoryInput" [ngModelOptions]="{ standalone: true }">
+                <option value="" disabled selected>{{ t().categoriesPlaceholder }}</option>
+                @for (cat of availableCategories(); track cat.name) {
+                  <option [value]="cat.name">{{ cat.name }}</option>
+                }
+              </select>
+              <button type="button" class="btn btn-secondary" (click)="addCategory()">
+                {{ t().addBtn }}
+              </button>
+            </div>
+            @if (selectedCategories().length > 0) {
+              <ul class="chip-list">
+                @for (cat of selectedCategories(); track cat.name) {
+                  <li class="chip">
+                    <span>{{ cat.name }}</span>
+                    <button type="button" class="chip-remove" (click)="removeCategory(cat)" [attr.aria-label]="t().removeBtn">
+                      &times;
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </fieldset>
+
+          <!-- Selector de recintos universitarios (UC-A04, GET /universityBranches) -->
+          <fieldset class="catalog-fieldset">
+            <legend>{{ t().branchesLegend }} *</legend>
+            <div class="selection-row">
+              <select [(ngModel)]="selectedBranchInput" [ngModelOptions]="{ standalone: true }">
+                <option value="" disabled selected>{{ t().branchesPlaceholder }}</option>
+                @for (b of availableBranches(); track b.name) {
+                  <option [value]="b.name">{{ b.name }}</option>
+                }
+              </select>
+              <button type="button" class="btn btn-secondary" (click)="addBranch()">
+                {{ t().addBtn }}
+              </button>
+            </div>
+            @if (selectedBranches().length > 0) {
+              <ul class="chip-list">
+                @for (b of selectedBranches(); track b.name) {
+                  <li class="chip">
+                    <span>{{ b.name }}</span>
+                    <button type="button" class="chip-remove" (click)="removeBranch(b)" [attr.aria-label]="t().removeBtn">
+                      &times;
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </fieldset>
+
+          <!-- Imagen con validacion de tamano S4 (5 MB) -->
+          <div class="form-field">
+            <label for="edit-image">{{ t().imageLabel }}</label>
+            @if (currentImage()) {
+              <p class="current-image-hint">
+                {{ t().currentImageLabel }} <code>{{ currentImage() }}</code>
+              </p>
+            }
+            <input
+              id="edit-image"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/jpg"
+              (change)="onImageChange($event)"
+            />
+            <span class="field-hint">{{ t().imageHint }}</span>
+          </div>
+
+          <footer class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="close()" [disabled]="submitting()">
+              {{ t().cancelBtn }}
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+              {{ submitting() ? t().savingBtn : t().saveBtn }}
+            </button>
+          </footer>
+        </form>
+      }
+    </div>
+  </div>
+}

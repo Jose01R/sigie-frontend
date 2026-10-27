@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { environment } from '../../environment';
 import { News } from '../domain/News';
+import { NewsFilterParams } from '../domain/NewsFilterParams';
 import { NewsListItem } from '../domain/NewsListItem';
 import { NewsPage } from '../domain/NewsPage';
 import { NewsSummary } from '../domain/NewsSummary';
@@ -15,16 +16,77 @@ export class NewsService {
 
   constructor(private http: HttpClient) {}
 
-  // Listado paginado de las noticias propias (UC-A01). Permite consultar activas o papelera (UC-A09).
-  getMyNews(page: number, active: boolean = true): Observable<NewsPage> {
-    return this.http.get<NewsPage>(`${this.apiUrlNews}?page=${page}&active=${active}`, {
+  // Listado paginado de las noticias propias (UC-A01, UC-A02). Permite consultar activas o papelera (UC-A09) y filtros multicriterio.
+  getMyNews(page: number, active: boolean = true, filters?: Partial<NewsFilterParams>): Observable<NewsPage> {
+    let params = new HttpParams()
+      .set('page', String(page))
+      .set('active', String(active));
+
+    if (filters) {
+      if (filters.title && filters.title.trim()) {
+        params = params.set('title', filters.title.trim());
+      }
+      if (filters.categoryId !== undefined && filters.categoryId !== null && filters.categoryId > 0) {
+        params = params.set('categoryId', String(filters.categoryId));
+      }
+      if (filters.branchId !== undefined && filters.branchId !== null && filters.branchId > 0) {
+        params = params.set('branchId', String(filters.branchId));
+      }
+      if (filters.startDate) {
+        params = params.set('startDate', filters.startDate);
+      }
+      if (filters.endDate) {
+        params = params.set('endDate', filters.endDate);
+      }
+      if (filters.state && filters.state.trim() && filters.state !== 'TODOS') {
+        params = params.set('state', filters.state.trim());
+      }
+      if (filters.size && filters.size > 0) {
+        params = params.set('size', String(filters.size));
+      }
+    }
+
+    return this.http.get<NewsPage>(this.apiUrlNews, {
+      params,
       withCredentials: true,
     });
   }
 
-  // Resumen por estado para los contadores del home (UC-A08).
+  // Resumen por estado y noticias recientes para el dashboard admin (UC-A08).
   getSummary(): Observable<NewsSummary> {
-    return this.http.get<NewsSummary>(`${this.apiUrlNews}/summary`, { withCredentials: true });
+    return this.http.get<NewsSummary>(`${this.apiUrlNews}/admin/dashboard/summary`, { withCredentials: true });
+  }
+
+  getAdminDashboardSummary(): Observable<NewsSummary> {
+    return this.getSummary();
+  }
+
+  // Consulta por ID para precarga de formulario de edicion (UC-A04).
+  getNewsById(newsId: number): Observable<NewsListItem> {
+    return this.http.get<NewsListItem>(`${this.apiUrlNews}/${newsId}`, { withCredentials: true });
+  }
+
+  // Modificacion integral de noticia (UC-A04).
+  updateNews(newsId: number, news: News, image?: File | null): Observable<HttpResponse<NewsListItem>> {
+    if (image) {
+      const formData = new FormData();
+      formData.append('news', new Blob([JSON.stringify(news)], { type: 'application/json' }));
+      formData.append('image', image);
+      return this.withCsrfToken(headers =>
+        this.http.put<NewsListItem>(`${this.apiUrlNews}/${newsId}`, formData, {
+          observe: 'response',
+          withCredentials: true,
+          headers,
+        }),
+      );
+    }
+    return this.withCsrfToken(headers =>
+      this.http.put<NewsListItem>(`${this.apiUrlNews}/${newsId}`, news, {
+        observe: 'response',
+        withCredentials: true,
+        headers,
+      }),
+    );
   }
 
   createNews(news: News): Observable<HttpResponse<number>> {

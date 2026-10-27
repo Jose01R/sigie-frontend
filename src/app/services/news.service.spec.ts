@@ -3,6 +3,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { News } from '../domain/News';
 import { NewsListItem } from '../domain/NewsListItem';
+import { NewsPage } from '../domain/NewsPage';
+import { NewsSummary } from '../domain/NewsSummary';
 import { NewsService } from './news.service';
 
 describe('NewsService', () => {
@@ -112,5 +114,154 @@ describe('NewsService', () => {
     expect(request.request.method).toBe('PATCH');
     expect(request.request.headers.get('X-XSRF-TOKEN')).toBe('test-token');
     request.flush(mockRestored);
+  });
+
+  it('fetches news by ID for edit preloading (UC-A04)', () => {
+    const mockItem: NewsListItem = {
+      newsId: 10,
+      title: 'Noticia para editar',
+      publicationDate: '2026-10-20',
+      expirationDate: '2026-10-31',
+      visible: true,
+      image: 'banner.jpg',
+      state: 'VIGENTE',
+      categories: ['DOCENCIA'],
+      universityBranches: ['Sede Rodrigo Facio'],
+      content: 'Contenido completo para edicion',
+    };
+
+    service.getNewsById(10).subscribe(item => {
+      expect(item).toEqual(mockItem);
+      expect(item.content).toBe('Contenido completo para edicion');
+    });
+
+    const req = httpTestingController.expectOne('http://localhost:8084/news/10');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockItem);
+  });
+
+  it('updates news with JSON payload and CSRF token (UC-A04)', () => {
+    const news = new News('Nuevo Título', 'Nuevo contenido', '2026-10-25', true, '2026-11-05', [], []);
+    const mockUpdated: NewsListItem = {
+      newsId: 10,
+      title: 'Nuevo Título',
+      publicationDate: '2026-10-25',
+      expirationDate: '2026-11-05',
+      visible: true,
+      image: null,
+      state: 'VIGENTE',
+      categories: [],
+      universityBranches: [],
+    };
+
+    service.updateNews(10, news).subscribe(res => {
+      expect(res.body).toEqual(mockUpdated);
+    });
+
+    const req = httpTestingController.expectOne('http://localhost:8084/news/10');
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.headers.get('X-XSRF-TOKEN')).toBe('test-token');
+    expect(req.request.body).toEqual(news);
+    req.flush(mockUpdated);
+  });
+
+  it('updates news with multipart form data when image is provided (UC-A04)', () => {
+    const news = new News('Título con imagen', 'Contenido', '2026-10-25', true, '2026-11-05', [], []);
+    const imageFile = new File(['dummy-bytes'], 'test.png', { type: 'image/png' });
+    const mockUpdated: NewsListItem = {
+      newsId: 10,
+      title: 'Título con imagen',
+      publicationDate: '2026-10-25',
+      expirationDate: '2026-11-05',
+      visible: true,
+      image: 'test.png',
+      state: 'VIGENTE',
+      categories: [],
+      universityBranches: [],
+    };
+
+    service.updateNews(10, news, imageFile).subscribe(res => {
+      expect(res.body).toEqual(mockUpdated);
+    });
+
+    const req = httpTestingController.expectOne('http://localhost:8084/news/10');
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.headers.get('X-XSRF-TOKEN')).toBe('test-token');
+    expect(req.request.body).toBeInstanceOf(FormData);
+    expect(req.request.body.get('image')).toEqual(imageFile);
+    req.flush(mockUpdated);
+  });
+
+  it('retrieves admin dashboard summary with counts and recent news (UC-A08)', () => {
+    const mockSummary: NewsSummary = {
+      total: 10,
+      vigentes: 4,
+      programadas: 2,
+      vencidas: 3,
+      ocultas: 1,
+      recentNews: [
+        {
+          newsId: 1,
+          title: 'Noticia Reciente',
+          publicationDate: '2026-10-25',
+          expirationDate: null,
+          visible: true,
+          image: null,
+          state: 'VIGENTE',
+          categories: ['DOCENCIA'],
+          universityBranches: ['Sede Rodrigo Facio'],
+        },
+      ],
+    };
+
+    service.getSummary().subscribe(summary => {
+      expect(summary.total).toBe(10);
+      expect(summary.vigentes).toBe(4);
+      expect(summary.programadas).toBe(2);
+      expect(summary.recentNews?.length).toBe(1);
+    });
+
+    const req = httpTestingController.expectOne('http://localhost:8084/news/admin/dashboard/summary');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockSummary);
+  });
+
+  it('queries news list with multicriteria filters (UC-A02)', () => {
+    const mockPage: NewsPage = {
+      content: [],
+      page: 0,
+      pageSize: 10,
+      totalElements: 0,
+      totalPages: 0,
+    };
+
+    service
+      .getMyNews(0, true, {
+        title: 'Investigación',
+        categoryId: 2,
+        branchId: 1,
+        startDate: '2026-10-01',
+        endDate: '2026-10-31',
+        state: 'VIGENTE',
+      })
+      .subscribe(page => {
+        expect(page).toEqual(mockPage);
+      });
+
+    const req = httpTestingController.expectOne(request => {
+      return (
+        request.url === 'http://localhost:8084/news' &&
+        request.params.get('page') === '0' &&
+        request.params.get('active') === 'true' &&
+        request.params.get('title') === 'Investigación' &&
+        request.params.get('categoryId') === '2' &&
+        request.params.get('branchId') === '1' &&
+        request.params.get('startDate') === '2026-10-01' &&
+        request.params.get('endDate') === '2026-10-31' &&
+        request.params.get('state') === 'VIGENTE'
+      );
+    });
+    expect(req.request.method).toBe('GET');
+    req.flush(mockPage);
   });
 });

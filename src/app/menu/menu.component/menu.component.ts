@@ -43,6 +43,8 @@ export class MenuComponent implements OnInit {
     ];
   });
 
+  readonly recentNews = computed(() => this.summary()?.recentNews ?? []);
+
   ngOnInit(): void {
     this.newsService.getSummary().subscribe({
       next: summary => this.summary.set(summary),
@@ -51,6 +53,14 @@ export class MenuComponent implements OnInit {
         this.error.set(message && message.trim() ? message : this.t().loadError);
       },
     });
+  }
+
+  stateClass(state: string): string {
+    return `badge badge-${state.toLowerCase()}`;
+  }
+
+  stateLabel(state: string): string {
+    return this.t().states[state as keyof typeof MENU_TEXT.es.states] ?? state;
   }
 
   logout(): void {
@@ -72,6 +82,9 @@ const MENU_TEXT = {
     greeting: 'Bienvenido/a',
     summaryTitle: 'Resumen de mis noticias',
     modulesTitle: 'Accesos',
+    recentTitle: 'Últimas noticias creadas / modificadas',
+    emptyRecent: 'No hay noticias recientes para mostrar.',
+    viewAllNews: 'Ver todas mis noticias',
     logout: 'Cerrar sesión',
     total: 'Total',
     vigentes: 'Vigentes',
@@ -85,12 +98,16 @@ const MENU_TEXT = {
     createDesc: 'Crear una noticia institucional',
     myNewsName: 'Mis noticias',
     myNewsDesc: 'Ver y consultar el estado de mis noticias',
+    states: { VIGENTE: 'Vigente', PROGRAMADA: 'Programada', VENCIDA: 'Vencida', OCULTA: 'Oculta' },
   },
   en: {
     title: 'Home',
     greeting: 'Welcome',
     summaryTitle: 'My news summary',
     modulesTitle: 'Shortcuts',
+    recentTitle: 'Recently created / updated news',
+    emptyRecent: 'No recent news to display.',
+    viewAllNews: 'View all my news',
     logout: 'Sign out',
     total: 'Total',
     vigentes: 'Active',
@@ -104,5 +121,6 @@ const MENU_TEXT = {
     createDesc: 'Publish a university news item',
     myNewsName: 'My news',
     myNewsDesc: 'View and check the status of my news',
+    states: { VIGENTE: 'Active', PROGRAMADA: 'Scheduled', VENCIDA: 'Expired', OCULTA: 'Hidden' },
   },
 } as const;
