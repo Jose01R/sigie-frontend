@@ -5,6 +5,7 @@ import { NewsCategoryComponent } from './news-category/news-category.component/n
 import { NewsCreateComponent } from './news/news-create.component/news-create.component';
 import { NewsListComponent } from './news/news-list.component/news-list.component';
 import { PublicHomeComponent } from './public/public-home.component/public-home.component';
+import { PublicNewsDetailComponent } from './public/public-news-detail.component/public-news-detail.component';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -15,5 +16,7 @@ export const routes: Routes = [
   { path: 'news', component: NewsListComponent, canActivate: [authGuard] },
   // Vista publica (UC-P04). Sin guard: la consultan visitantes sin sesion.
   { path: 'publico', component: PublicHomeComponent },
+  // Detalle publico de una noticia (UC-P03). Sin guard.
+  { path: 'publico/noticias/:newsId', component: PublicNewsDetailComponent },
   { path: '**', redirectTo: '' },
 ];

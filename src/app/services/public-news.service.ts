@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environment';
+import { PublicNewsDetail } from '../domain/PublicNewsDetail';
 import { PublicNewsItem } from '../domain/PublicNewsItem';
 import { UniversityBranch } from '../domain/UniversityBranch';
 
@@ -26,6 +27,12 @@ export class PublicNewsService {
   // Recintos para el selector de la vista publica (UC-P04 A2).
   getBranches(): Observable<UniversityBranch[]> {
     return this.http.get<UniversityBranch[]>(`${this.apiUrl}public/branches`);
+  }
+
+  // Detalle de una noticia vigente (UC-P03). Si no esta disponible, el backend
+  // responde 404 y el componente muestra el mensaje generico (A1).
+  getDetail(newsId: number): Observable<PublicNewsDetail> {
+    return this.http.get<PublicNewsDetail>(`${this.apiUrl}public/news/${newsId}`);
   }
 
   // El backend entrega la imagen como ruta relativa (public/images/...); aqui se

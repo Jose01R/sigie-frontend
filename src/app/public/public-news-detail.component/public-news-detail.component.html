@@ -1,0 +1,69 @@
+<div class="public">
+  <header class="admin-topbar">
+    <div class="admin-topbar__content">
+      <a class="admin-topbar__brand" routerLink="/publico" [attr.aria-label]="text().home">
+        <img
+          [src]="ui.darkMode()
+            ? 'assets/firma-horizontal-una-linea-negro.png'
+            : 'assets/firma-horizontal-una-linea-negro.jpg'"
+          alt="Universidad de Costa Rica"
+        />
+      </a>
+      <div class="admin-topbar__actions">
+        <button type="button" class="admin-topbar__button" (click)="ui.toggleLanguage()">
+          {{ text().languageButton }}
+        </button>
+        <button
+          type="button"
+          class="admin-topbar__button"
+          (click)="ui.toggleDarkMode()"
+          [attr.aria-pressed]="ui.darkMode()"
+        >
+          <span aria-hidden="true">{{ ui.darkMode() ? '☀' : '☾' }}</span>
+          {{ ui.darkMode() ? text().themeLight : text().themeDark }}
+        </button>
+        <a class="admin-topbar__button" routerLink="/">{{ text().signIn }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main">
+    <a class="back-link" routerLink="/publico">&larr; {{ text().back }}</a>
+
+    @if (loading()) {
+      <p class="muted">{{ text().loading }}</p>
+    } @else if (notAvailable()) {
+      <p class="alert" role="alert">{{ notAvailable() }}</p>
+    } @else if (news(); as item) {
+      <article class="detail">
+        @if (item.categories.length > 0) {
+          <div class="detail-tags">
+            @for (category of item.categories; track category) {
+              <span class="tag">{{ category }}</span>
+            }
+          </div>
+        }
+        <h1 class="detail-title">{{ item.title }}</h1>
+        <p class="detail-date">{{ text().publishedOn }} {{ item.publicationDate }}</p>
+        @if (imageSrc(item)) {
+          <img class="detail-image" [src]="imageSrc(item)" [alt]="item.title" />
+        }
+        <div class="detail-content">{{ item.content }}</div>
+        @if (item.universityBranches.length > 0) {
+          <p class="detail-branches">
+            <strong>{{ text().branchesOf }}</strong> {{ item.universityBranches.join(', ') }}
+          </p>
+        }
+        @if (item.authorName) {
+          <p class="detail-author">
+            {{ text().writtenBy }} {{ item.authorName }}@if (item.authorRole) { ({{ item.authorRole }}) }
+          </p>
+        }
+      </article>
+    }
+  </main>
+
+  <footer class="public-footer">
+    <p>{{ text().rights }}</p>
+  </footer>
+</div>
