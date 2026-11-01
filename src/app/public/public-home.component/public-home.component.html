@@ -1,0 +1,93 @@
+<div class="public">
+  <header class="admin-topbar">
+    <div class="admin-topbar__content">
+      <a class="admin-topbar__brand" routerLink="/publico" [attr.aria-label]="text().home">
+        <img
+          [src]="ui.darkMode()
+            ? 'assets/firma-horizontal-una-linea-negro.png'
+            : 'assets/firma-horizontal-una-linea-negro.jpg'"
+          alt="Universidad de Costa Rica"
+        />
+      </a>
+      <div class="admin-topbar__actions">
+        <button type="button" class="admin-topbar__button" (click)="ui.toggleLanguage()">
+          {{ text().languageButton }}
+        </button>
+        <button
+          type="button"
+          class="admin-topbar__button"
+          (click)="ui.toggleDarkMode()"
+          [attr.aria-pressed]="ui.darkMode()"
+        >
+          <span aria-hidden="true">{{ ui.darkMode() ? '☀' : '☾' }}</span>
+          {{ ui.darkMode() ? text().themeLight : text().themeDark }}
+        </button>
+        <a class="admin-topbar__button" routerLink="/">{{ text().signIn }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main">
+    <section class="hero">
+      <h1>{{ text().heroTitle }}</h1>
+      <p class="hero-text">{{ text().heroText }}</p>
+    </section>
+
+    <section class="controls" aria-label="{{ text().branchLabel }}">
+      <label class="branch-field">
+        <span>{{ text().branchLabel }}</span>
+        <select (change)="onBranchChange($any($event.target).value)">
+          <option value="">{{ text().branchAll }}</option>
+          @for (branch of branches(); track branch.universityBranchId) {
+            <option [value]="branch.universityBranchId">{{ branch.name }}</option>
+          }
+        </select>
+      </label>
+      <a class="view-all" [routerLink]="['/publico/noticias']">{{ text().viewAll }} &rarr;</a>
+    </section>
+
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    @if (loading()) {
+      <p class="muted">{{ text().loading }}</p>
+    } @else if (!error() && news().length === 0) {
+      <p class="muted empty">{{ text().empty }}</p>
+    } @else if (news().length > 0) {
+      <section class="cards">
+        @for (item of news(); track item.newsId) {
+          <article class="card">
+            <a class="card-link" [routerLink]="['/publico/noticias', item.newsId]">
+              @if (imageSrc(item)) {
+                <img class="card-image" [src]="imageSrc(item)" [alt]="item.title" />
+              }
+              <div class="card-body">
+                @if (item.categories.length > 0) {
+                  <div class="card-tags">
+                    @for (category of item.categories; track category) {
+                      <span class="tag">{{ category }}</span>
+                    }
+                  </div>
+                }
+                <h2 class="card-title">{{ item.title }}</h2>
+                <p class="card-date">{{ text().publishedOn }} {{ item.publicationDate }}</p>
+                <p class="card-excerpt">{{ item.excerpt }}</p>
+                @if (item.universityBranches.length > 0) {
+                  <p class="card-branches">
+                    <strong>{{ text().branchesOf }}</strong> {{ item.universityBranches.join(', ') }}
+                  </p>
+                }
+                <span class="card-more">{{ text().readMore }} &rarr;</span>
+              </div>
+            </a>
+          </article>
+        }
+      </section>
+    }
+  </main>
+
+  <footer class="public-footer">
+    <p>{{ text().rights }}</p>
+  </footer>
+</div>

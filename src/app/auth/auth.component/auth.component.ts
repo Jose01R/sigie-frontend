@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
@@ -76,9 +76,13 @@ export class AuthComponent {
   darkMode = this.ui.darkMode;
   text = computed(() => loginText[this.language()]);
 
+  // Mantiene el titulo de la pestana sincronizado al cargar y al cambiar de idioma (#2).
+  constructor() {
+    effect(() => this.pageTitle.setTitle(this.text().documentTitle));
+  }
+
   toggleLanguage(): void {
     this.ui.toggleLanguage();
-    this.pageTitle.setTitle(this.text().documentTitle);
   }
 
   toggleDarkMode(): void {
