@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 import { PublicNewsItem } from '../../domain/PublicNewsItem';
@@ -21,6 +22,7 @@ import { UiStateService } from '../../services/ui-state.service';
 export class PublicHomeComponent implements OnInit {
   readonly ui = inject(UiStateService);
   private readonly publicNews = inject(PublicNewsService);
+  private readonly pageTitle = inject(Title);
 
   readonly news = signal<PublicNewsItem[]>([]);
   readonly branches = signal<UniversityBranch[]>([]);
@@ -29,6 +31,11 @@ export class PublicHomeComponent implements OnInit {
   readonly error = signal<string | null>(null);
 
   readonly text = computed(() => (this.ui.language() === 'es' ? PORTAL_TEXT.es : PORTAL_TEXT.en));
+
+  // Sincroniza el titulo de la pestana con la portada y el idioma activo (#2).
+  constructor() {
+    effect(() => this.pageTitle.setTitle(this.text().documentTitle));
+  }
 
   ngOnInit(): void {
     this.loadBranches();
@@ -73,6 +80,7 @@ export class PublicHomeComponent implements OnInit {
 // nombres de categorias y recintos no se traducen (S3).
 const PORTAL_TEXT = {
   es: {
+    documentTitle: 'Noticias de la carrera | Universidad de Costa Rica',
     home: 'Universidad de Costa Rica, inicio',
     languageButton: 'English (US)',
     themeDark: 'Modo oscuro',
@@ -80,12 +88,12 @@ const PORTAL_TEXT = {
     signIn: 'Ingresar',
     heroTitle: 'Noticias de la carrera',
     // Placeholder del texto institucional (S18): el contenido real lo define el profesor.
-    heroText: 'Texto institucional de presentacion de la carrera (pendiente de definir, S18).',
+    heroText: 'Texto institucional de presentación de la carrera (pendiente de definir, S18).',
     branchLabel: 'Recinto',
     branchAll: 'Todos los recintos',
     loading: 'Cargando noticias...',
     empty: 'No hay noticias disponibles por el momento.',
-    error: 'No fue posible cargar las noticias. Intente de nuevo mas tarde.',
+    error: 'No fue posible cargar las noticias. Intente de nuevo más tarde.',
     publishedOn: 'Publicada el',
     branchesOf: 'Recintos:',
     viewAll: 'Ver todas las noticias',
@@ -93,8 +101,9 @@ const PORTAL_TEXT = {
     rights: 'Derechos Reservados de la Universidad de Costa Rica, 2026',
   },
   en: {
+    documentTitle: 'Program news | University of Costa Rica',
     home: 'University of Costa Rica, home',
-    languageButton: 'Espanol',
+    languageButton: 'Español',
     themeDark: 'Dark mode',
     themeLight: 'Light mode',
     signIn: 'Sign in',

@@ -52,9 +52,9 @@
 
     @if (loading()) {
       <p class="muted">{{ text().loading }}</p>
-    } @else if (news().length === 0) {
+    } @else if (!error() && news().length === 0) {
       <p class="muted empty">{{ text().empty }}</p>
-    } @else {
+    } @else if (news().length > 0) {
       <section class="cards">
         @for (item of news(); track item.newsId) {
           <article class="card">
