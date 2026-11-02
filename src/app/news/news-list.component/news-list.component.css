@@ -32,8 +32,10 @@
 .empty{padding:2rem 0;text-align:center}
 .table-wrap{overflow-x:auto;width:100%}
 .news-table{width:100%;border-collapse:collapse;font-size:.88rem}
-.news-table th,.news-table td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);vertical-align:middle;word-break:break-word}
+.news-table th,.news-table td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);vertical-align:middle;overflow-wrap:break-word}
 .news-table th{font-weight:600;color:var(--text);background:var(--surface-alt)}
+/* Fechas y sus encabezados nunca se parten (evita "2026 -11 -01" / "Publ icaci on") */
+.cell-date{white-space:nowrap}
 .cell-title{font-weight:600}
 .badge{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
 .badge-vigente{background:var(--badge-vigente-bg);color:var(--badge-vigente-fg)}

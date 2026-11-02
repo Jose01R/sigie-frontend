@@ -112,8 +112,8 @@
               <th>{{ t().colTitle }}</th>
               <th>{{ t().colCategories }}</th>
               <th>{{ t().colBranches }}</th>
-              <th>{{ t().colPublication }}</th>
-              <th>{{ t().colExpiration }}</th>
+              <th class="cell-date">{{ t().colPublication }}</th>
+              <th class="cell-date">{{ t().colExpiration }}</th>
               <th>{{ t().colState }}</th>
               <th class="actions-col">{{ t().colActions }}</th>
             </tr>
@@ -124,8 +124,8 @@
                 <td [attr.data-label]="t().colTitle" class="cell-title">{{ item.title }}</td>
                 <td [attr.data-label]="t().colCategories">{{ item.categories.join(', ') }}</td>
                 <td [attr.data-label]="t().colBranches">{{ item.universityBranches.join(', ') }}</td>
-                <td [attr.data-label]="t().colPublication">{{ item.publicationDate }}</td>
-                <td [attr.data-label]="t().colExpiration">{{ item.expirationDate ?? '—' }}</td>
+                <td [attr.data-label]="t().colPublication" class="cell-date">{{ item.publicationDate }}</td>
+                <td [attr.data-label]="t().colExpiration" class="cell-date">{{ item.expirationDate ?? '—' }}</td>
                 <td [attr.data-label]="t().colState">
                   <span [class]="stateClass(item.state)">{{ stateLabel(item.state) }}</span>
                 </td>
