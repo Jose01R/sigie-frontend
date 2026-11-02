@@ -1,0 +1,74 @@
+.public { display: flex; flex-direction: column; min-height: 100vh; }
+.public-main { box-sizing: border-box; flex: 1; margin: 0 auto; max-width: 1120px; padding: 1.5rem 1rem 2.5rem; width: 100%; }
+
+.back-link { color: var(--accent); display: inline-block; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; text-decoration: none; }
+.back-link:hover { color: var(--hover); text-decoration: underline; }
+
+.catalog-header { border-left: 5px solid var(--ucr-azul); background: var(--surface); border-radius: 0 8px 8px 0; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; }
+:root[data-theme="dark"] .catalog-header { border-left-color: var(--accent); }
+.catalog-header h1 { color: var(--accent); font-size: 1.6rem; margin: 0 0 0.4rem; }
+.catalog-subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+.filter-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box; margin-bottom: 1.5rem; padding: 1.25rem; width: 100%; }
+.filter-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); width: 100%; }
+.filter-field { box-sizing: border-box; display: flex; flex-direction: column; font-size: 0.85rem; gap: 0.35rem; min-width: 0; }
+.filter-field span { color: var(--muted); font-weight: 600; }
+.filter-field input, .filter-field select { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; color: var(--text); font: inherit; font-size: 0.9rem; max-width: 100%; min-height: 2.6rem; min-width: 0; padding: 0.45rem 0.65rem; width: 100%; }
+.filter-field input:focus, .filter-field select:focus { border-color: var(--accent); outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.filter-actions { align-items: center; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; margin-top: 1.25rem; padding-top: 1rem; }
+.btn { align-items: center; border-radius: 6px; cursor: pointer; display: inline-flex; font: inherit; font-size: 0.9rem; font-weight: 700; justify-content: center; min-height: 2.6rem; padding: 0.45rem 1.15rem; }
+.btn-primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--hover); border-color: var(--hover); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover { background: var(--surface-alt); }
+
+.results-header { align-items: center; color: var(--muted); display: flex; font-size: 0.88rem; font-weight: 600; justify-content: space-between; margin: 0.5rem 0 1rem; }
+.muted { color: var(--muted); }
+.empty { padding: 2.5rem 0; text-align: center; }
+.alert { background: var(--badge-vencida-bg); border: 1px solid var(--border); border-radius: 6px; color: var(--badge-vencida-fg); margin-bottom: 1rem; padding: 0.6rem 0.85rem; }
+
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); width: 100%; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; transition: box-shadow 0.15s ease, transform 0.15s ease; }
+.card:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); transform: translateY(-2px); }
+.card-link { color: inherit; display: flex; flex: 1; flex-direction: column; text-decoration: none; }
+.card-image { aspect-ratio: 16 / 9; display: block; object-fit: cover; width: 100%; }
+.card-body { box-sizing: border-box; display: flex; flex: 1; flex-direction: column; padding: 0.9rem 1rem 1.1rem; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+.tag { background: var(--badge-programada-bg); border-radius: 999px; color: var(--badge-programada-fg); font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.55rem; }
+.card-title { font-size: 1.1rem; line-height: 1.35; margin: 0 0 0.35rem; }
+.card-date { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.5rem; }
+.card-excerpt { color: var(--text); font-size: 0.92rem; line-height: 1.5; margin: 0 0 0.65rem; }
+.card-branches { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.65rem; }
+.card-more { color: var(--accent); font-size: 0.85rem; font-weight: 700; margin-top: auto; }
+
+.pagination { align-items: center; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 2rem 0 1rem; }
+.pagination-btn { align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--accent); cursor: pointer; display: inline-flex; font: inherit; font-size: 0.88rem; font-weight: 700; min-height: 2.4rem; padding: 0.4rem 0.85rem; }
+.pagination-btn:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--accent); }
+.pagination-btn:disabled { cursor: not-allowed; opacity: 0.45; }
+.pagination-numbers { align-items: center; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.pagination-num { align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; display: inline-flex; font: inherit; font-size: 0.88rem; font-weight: 600; height: 2.4rem; justify-content: center; min-width: 2.4rem; padding: 0 0.35rem; }
+.pagination-num:hover:not(.active) { background: var(--surface-alt); border-color: var(--accent); }
+.pagination-num.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+.public-footer { background: var(--footer); color: var(--footer-text); margin-top: auto; padding: 1.1rem 1.5rem; text-align: center; }
+.public-footer p { font-size: 0.8rem; margin: 0 auto; max-width: 1120px; }
+
+@media (max-width: 640px) {
+  .public-main { padding: 1.25rem 0.75rem 2rem; }
+  .catalog-header { padding: 1rem 1.15rem; }
+  .filter-grid, .cards { grid-template-columns: 1fr; }
+  .filter-actions { flex-direction: column; }
+  .filter-actions .btn { width: 100%; }
+  .results-header { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+}
+
+@media (max-width: 360px) {
+  .public-main { padding: 0.85rem 0.5rem 1.5rem; }
+  .catalog-header { padding: 0.75rem 0.85rem; }
+  .catalog-header h1 { font-size: 1.25rem; }
+  .filter-panel { padding: 0.75rem 0.5rem; }
+  .pagination { gap: 0.25rem; }
+  .pagination-btn { font-size: 0.78rem; padding: 0.35rem 0.5rem; min-height: 2rem; }
+  .pagination-num { font-size: 0.78rem; height: 2rem; min-width: 2rem; }
+}
