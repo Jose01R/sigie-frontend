@@ -1,0 +1,189 @@
+<div class="public">
+  <header class="admin-topbar">
+    <div class="admin-topbar__content">
+      <a class="admin-topbar__brand" routerLink="/publico" [attr.aria-label]="text().home">
+        <img
+          [src]="ui.darkMode()
+            ? 'assets/firma-horizontal-una-linea-negro.png'
+            : 'assets/firma-horizontal-una-linea-negro.jpg'"
+          alt="Universidad de Costa Rica"
+        />
+      </a>
+      <div class="admin-topbar__actions">
+        <button type="button" class="admin-topbar__button" (click)="ui.toggleLanguage()">
+          {{ text().languageButton }}
+        </button>
+        <button
+          type="button"
+          class="admin-topbar__button"
+          (click)="ui.toggleDarkMode()"
+          [attr.aria-pressed]="ui.darkMode()"
+        >
+          <span aria-hidden="true">{{ ui.darkMode() ? '☀' : '☾' }}</span>
+          {{ ui.darkMode() ? text().themeLight : text().themeDark }}
+        </button>
+        <a class="admin-topbar__button" routerLink="/">{{ text().signIn }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main">
+    <a class="back-link" routerLink="/publico">&larr; {{ text().backHome }}</a>
+
+    <header class="catalog-header">
+      <h1>{{ text().catalogTitle }}</h1>
+      <p class="catalog-subtitle">{{ text().catalogSubtitle }}</p>
+    </header>
+
+    <form class="filter-panel" (submit)="onFilterSubmit($event)" role="search">
+      <div class="filter-grid">
+        <label class="filter-field">
+          <span>{{ text().searchLabel }}</span>
+          <input
+            type="search"
+            name="searchTitle"
+            [(ngModel)]="filterTitle"
+            [placeholder]="text().searchPlaceholder"
+            autocomplete="off"
+          />
+        </label>
+
+        <label class="filter-field">
+          <span>{{ text().categoryLabel }}</span>
+          <select name="selectedCategory" [(ngModel)]="filterCategoryId">
+            <option [ngValue]="null">{{ text().categoryAll }}</option>
+            @for (cat of categories(); track cat.newsCategoryId ?? cat.name) {
+              <option [ngValue]="cat.newsCategoryId">{{ cat.name }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="filter-field">
+          <span>{{ text().branchLabel }}</span>
+          <select name="selectedBranch" [(ngModel)]="filterBranchId">
+            <option [ngValue]="null">{{ text().branchAll }}</option>
+            @for (branch of branches(); track branch.universityBranchId) {
+              <option [ngValue]="branch.universityBranchId">{{ branch.name }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="filter-field">
+          <span>{{ text().startDateLabel }}</span>
+          <input
+            type="date"
+            name="startDate"
+            [(ngModel)]="filterStartDate"
+          />
+        </label>
+
+        <label class="filter-field">
+          <span>{{ text().endDateLabel }}</span>
+          <input
+            type="date"
+            name="endDate"
+            [(ngModel)]="filterEndDate"
+          />
+        </label>
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn btn-primary">
+          {{ text().filterButton }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onClearFilters()">
+          {{ text().clearButton }}
+        </button>
+      </div>
+    </form>
+
+    @if (error()) {
+      <p class="alert" role="alert">{{ error() }}</p>
+    }
+
+    @if (!loading() && !error()) {
+      <div class="results-header">
+        <span class="results-count">{{ formatTotalInfo() }}</span>
+        @if (totalPages() > 1) {
+          <span class="results-page">{{ formatPageInfo() }}</span>
+        }
+      </div>
+    }
+
+    @if (loading()) {
+      <p class="muted">{{ text().loading }}</p>
+    } @else if (!error() && news().length === 0) {
+      <p class="muted empty">{{ text().empty }}</p>
+    } @else if (news().length > 0) {
+      <section class="cards" aria-label="Noticias">
+        @for (item of news(); track item.newsId) {
+          <article class="card">
+            <a class="card-link" [routerLink]="['/publico/noticias', item.newsId]">
+              @if (imageSrc(item)) {
+                <img class="card-image" [src]="imageSrc(item)" [alt]="item.title" loading="lazy" />
+              }
+              <div class="card-body">
+                @if (item.categories.length > 0) {
+                  <div class="card-tags">
+                    @for (category of item.categories; track category) {
+                      <span class="tag">{{ category }}</span>
+                    }
+                  </div>
+                }
+                <h2 class="card-title">{{ item.title }}</h2>
+                <p class="card-date">{{ text().publishedOn }} {{ item.publicationDate }}</p>
+                <p class="card-excerpt">{{ item.excerpt }}</p>
+                @if (item.universityBranches.length > 0) {
+                  <p class="card-branches">
+                    <strong>{{ text().branchesOf }}</strong> {{ item.universityBranches.join(', ') }}
+                  </p>
+                }
+                <span class="card-more">{{ text().readMore }} &rarr;</span>
+              </div>
+            </a>
+          </article>
+        }
+      </section>
+
+      @if (totalPages() > 1) {
+        <nav class="pagination" aria-label="Paginación de noticias">
+          <button
+            type="button"
+            class="pagination-btn"
+            [disabled]="!hasPrev()"
+            (click)="goToPage(currentPage() - 1)"
+          >
+            &larr; {{ text().previousPage }}
+          </button>
+
+          <div class="pagination-numbers">
+            @for (p of getPageNumbers(); track p) {
+              <button
+                type="button"
+                class="pagination-num"
+                [class.active]="p === currentPage()"
+                [attr.aria-current]="p === currentPage() ? 'page' : null"
+                (click)="goToPage(p)"
+              >
+                {{ p + 1 }}
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="pagination-btn"
+            [disabled]="!hasNext()"
+            (click)="goToPage(currentPage() + 1)"
+          >
+            {{ text().nextPage }} &rarr;
+          </button>
+        </nav>
+      }
+    }
+  </main>
+
+  <footer class="public-footer">
+    <p>{{ text().rights }}</p>
+  </footer>
+</div>

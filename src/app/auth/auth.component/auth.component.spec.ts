@@ -68,6 +68,7 @@ describe('AuthComponent', () => {
     expect(component.text().title).toBe('Ingreso al sistema');
 
     component.toggleLanguage();
+    TestBed.flushEffects();
 
     expect(component.language()).toBe('en');
     expect(component.text().title).toBe('Sign in');
