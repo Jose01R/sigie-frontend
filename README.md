@@ -9,6 +9,14 @@ usando componentes standalone y signals.
 > **Desarrollo de Software IV** — Proyecto académico 1, II semestre 2026,
 > Universidad de Costa Rica.
 
+## Demo en vivo
+
+> Instancia académica desplegada en Oracle Cloud (Nginx + systemd).
+> Puede no estar siempre disponible.
+
+- **Vista pública:** http://129.146.102.12/publico/noticias — catálogo de noticias, filtros y detalle.
+- **Panel administrativo:** http://129.146.102.12/ — clic en **Ingresar** e iniciar sesión como `ADMIN`.
+
 ## Equipo
 
 - José Andrés Ramírez Jiménez — [@Jose01R](https://github.com/Jose01R)
