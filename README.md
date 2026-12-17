@@ -1,61 +1,60 @@
+# SIGIE — Frontend (Módulo de Noticias)
 
-# ProyectoFrontend
+Interfaz web del sistema **SIGIE** para la gestión de **noticias institucionales**:
+panel administrativo (CRUD de noticias y categorías) y una vista pública de solo
+lectura, con internacionalización (ES/EN) y modo oscuro. Construido con Angular
+usando componentes standalone y signals.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+> **Proyecto académico.** Trabajo en equipo de **3 personas** para el curso
+> **Desarrollo de Software IV** — Proyecto académico 1, II semestre 2026,
+> Universidad de Costa Rica.
 
-## Development server
+## Equipo
 
-To start a local development server, run:
+- José Andrés Ramírez Jiménez — [@Jose01R](https://github.com/Jose01R)
+- [@Sebas17z-x](https://github.com/Sebas17z-x)
+- [@adrianpiedra-dev](https://github.com/adrianpiedra-dev)
+
+## Stack
+
+- **Angular 22** — componentes standalone y signals
+- **TypeScript**
+- **Vitest** (pruebas unitarias)
+
+## Arquitectura
+
+| Capa | Carpeta | Responsabilidad |
+| --- | --- | --- |
+| Dominio (modelos) | `src/app/domain/` | Interfaces TS que reflejan los DTO del backend. |
+| Servicios HTTP | `src/app/services/` | Llamadas a la API, manejo de CSRF y credenciales. |
+| Componentes | `src/app/news/`, `news-category/`, `public/`, `menu/`, `auth/` | Vistas y validaciones de UI. |
+| Rutas / Guard | `app.routes.ts`, `guards/auth.guard.ts` | Navegación y protección de la vista administrativa. |
+| Estado UI | `services/ui-state.service.ts`, `auth-state.service.ts` | Idioma (ES/EN), modo oscuro y sesión en cliente. |
+
+## Características
+
+- Panel administrativo protegido por guard de autenticación.
+- Manejo de CSRF y credenciales contra el backend.
+- Vista pública de noticias (acceso anónimo, solo lectura).
+- Internacionalización ES/EN y modo oscuro.
+
+## Requisitos
+
+- Node.js y npm.
+- Backend de SIGIE en ejecución (por defecto `http://localhost:8084/`).
+  Ajusta la URL de la API en `src/environment.ts`.
+
+## Instalar y ejecutar
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre el navegador en `http://localhost:4200/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Pruebas
 
 ```bash
 ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
